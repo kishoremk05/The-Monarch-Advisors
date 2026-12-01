@@ -1,24 +1,30 @@
-# Project Recreator
+# The Monarch Advisors
 
-generate this project with same
+Independent strategy & executive advisory website built with TanStack Start, React, Tailwind CSS v4, and Framer Motion.
 
-This project was built with [Lovable](https://lovable.dev).
+## Routes
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3aa36de7-b42e-4157-a1df-3dafe4b9a94b).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- `/` — Flagship landing page with hero, firm thesis, advisory practices, background video ethos section, approach, selected mandates, fit, executive perspectives, FAQ, and contact CTA
+- `/about` — Firm operating principles, Managing Partners, and global offices
+- `/services` — Core advisory practices, deliverables, and engagement models
+- `/work` — Filterable archive of client mandates and executive perspectives
+- `/contact` — Confidential inquiry form and direct office contact details
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install --legacy-peer-deps
 npm run dev
 ```
+
+## Build & Verification
+
+```sh
+npm run lint
+npm run test
+npm run build
+```
+
+## Vercel Deployment
+
+Configured via `vercel.json` using Nitro's `vercel` preset (`NITRO_PRESET=vercel npm run build` -> `.vercel/output`).
