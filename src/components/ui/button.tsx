@@ -16,10 +16,9 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        driftHero:
-          "rounded-xl bg-drift-ivory text-drift-espresso shadow-none hover:bg-drift-ivory/90",
+        driftHero: "rounded-xl bg-primary text-primary-foreground shadow-none hover:bg-primary/90",
         driftDarkPill:
-          "rounded-full bg-drift-espresso text-drift-ivory shadow-none hover:bg-drift-espresso-hover",
+          "rounded-full bg-primary text-primary-foreground shadow-none hover:bg-primary/90",
         driftMutedPill:
           "rounded-full bg-drift-muted text-drift-espresso shadow-none hover:bg-drift-muted-hover",
         driftNavActive:

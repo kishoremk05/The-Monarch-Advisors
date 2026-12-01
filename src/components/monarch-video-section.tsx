@@ -12,13 +12,13 @@ export function MonarchVideoSection() {
   return (
     <section
       aria-labelledby="video-ethos-heading"
-      className="relative isolate overflow-hidden bg-drift-espresso px-6 py-24 text-drift-ivory md:py-36"
+      className="relative isolate overflow-hidden bg-drift-band px-6 py-24 text-drift-band-text md:py-36"
       id="ethos"
     >
       <video
         aria-hidden="true"
         autoPlay={!reduceMotion}
-        className="pointer-events-none absolute inset-0 size-full object-cover object-center opacity-55"
+        className="pointer-events-none absolute inset-0 size-full object-cover object-center opacity-50"
         loop
         muted
         playsInline
@@ -30,7 +30,7 @@ export function MonarchVideoSection() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-drift-espresso/80 via-drift-espresso/60 to-drift-espresso/90"
+        className="absolute inset-0 bg-gradient-to-b from-drift-band/85 via-drift-band/65 to-drift-band/95"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">

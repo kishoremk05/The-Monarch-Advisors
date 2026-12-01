@@ -69,7 +69,7 @@ function WorkPage() {
                     aria-pressed={isActive}
                     className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                       isActive
-                        ? "bg-drift-espresso text-drift-ivory"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-drift-cream text-drift-espresso hover:bg-drift-muted"
                     }`}
                     key={sector}

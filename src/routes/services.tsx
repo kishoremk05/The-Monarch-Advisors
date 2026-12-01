@@ -90,7 +90,7 @@ function ServicesPage() {
 
       <section
         aria-labelledby="models-heading"
-        className="bg-drift-espresso px-6 py-20 text-drift-ivory md:py-28"
+        className="bg-drift-band px-6 py-20 text-drift-band-text md:py-28"
       >
         <div className="mx-auto max-w-6xl">
           <DriftReveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -99,7 +99,7 @@ function ServicesPage() {
                 Engagement models
               </p>
               <h2
-                className="max-w-2xl text-3xl font-normal leading-tight text-drift-ivory sm:text-4xl"
+                className="max-w-2xl text-3xl font-normal leading-tight text-drift-band-text sm:text-4xl"
                 id="models-heading"
               >
                 Flexible structures tailored to your cadence.

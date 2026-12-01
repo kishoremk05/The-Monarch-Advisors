@@ -104,7 +104,7 @@ function AboutPage() {
 
       <section
         aria-labelledby="offices-heading"
-        className="bg-drift-espresso px-6 py-20 text-drift-ivory md:py-28"
+        className="bg-drift-band px-6 py-20 text-drift-band-text md:py-28"
       >
         <div className="mx-auto max-w-6xl">
           <DriftReveal className="mb-12">
@@ -112,7 +112,7 @@ function AboutPage() {
               Global presence
             </p>
             <h2
-              className="max-w-2xl text-3xl font-normal leading-tight text-drift-ivory sm:text-4xl"
+              className="max-w-2xl text-3xl font-normal leading-tight text-drift-band-text sm:text-4xl"
               id="offices-heading"
             >
               Advising leadership teams across three financial capitals.

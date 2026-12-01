@@ -21,7 +21,7 @@ export function DriftHero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/60"
+        className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/85"
       />
       <DriftNavbar variant="overlay" />
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-end px-5 pb-14 pt-28 text-center sm:px-8 md:pb-20">
