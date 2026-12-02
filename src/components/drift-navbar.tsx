@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navigationItems } from "@/components/drift-consultancy-content";
@@ -7,16 +7,33 @@ import { useTheme } from "@/components/theme-provider";
 
 type DriftNavbarProps = {
   variant?: "overlay" | "page";
+  showAfterScroll?: number;
 };
 
-export function DriftNavbar(_props: DriftNavbarProps) {
+export function DriftNavbar({ showAfterScroll = 0 }: DriftNavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [visible, setVisible] = useState(showAfterScroll <= 0);
   const { theme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    if (showAfterScroll <= 0) {
+      setVisible(true);
+      return;
+    }
+    const onScroll = () => {
+      setVisible(window.scrollY >= showAfterScroll);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [showAfterScroll]);
 
   return (
     <nav
       aria-label="Main navigation"
-      className="fixed left-1/2 top-5 z-50 -translate-x-1/2 sm:top-7"
+      className={`fixed left-1/2 top-5 z-50 -translate-x-1/2 transition-all duration-300 sm:top-7 ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
+      }`}
       data-open={isOpen}
     >
       <div className="relative flex w-[min(94vw,1040px)] items-center justify-between gap-4 rounded-full border border-border bg-drift-ivory/95 px-4 py-2 text-drift-espresso shadow-lg backdrop-blur-md sm:px-6">

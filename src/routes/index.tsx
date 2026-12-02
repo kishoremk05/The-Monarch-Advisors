@@ -5,7 +5,8 @@ import { DriftContact } from "@/components/drift-contact";
 import { DriftFaq } from "@/components/drift-faq";
 import { DriftFeatures } from "@/components/drift-features";
 import { DriftFit } from "@/components/drift-fit";
-import { DriftHero } from "@/components/drift-hero";
+import { DriftNavbar } from "@/components/drift-navbar";
+import { MonarchGlassHero } from "@/components/monarch-glass-hero";
 import { MonarchMandates } from "@/components/monarch-mandates";
 import { MonarchPerspectives } from "@/components/monarch-perspectives";
 import { MonarchVideoSection } from "@/components/monarch-video-section";
@@ -38,7 +39,8 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <DriftHero />
+      <DriftNavbar showAfterScroll={480} />
+      <MonarchGlassHero />
       <DriftAbout />
       <DriftFeatures />
       <MonarchVideoSection />
