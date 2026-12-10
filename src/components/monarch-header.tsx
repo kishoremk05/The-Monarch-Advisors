@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import monarchLogo from "@/assets/monarch-logo-horizontal.png";
 import { headerNavLinks } from "@/components/monarch-data";
 
 export function MonarchHeader() {
@@ -9,19 +10,13 @@ export function MonarchHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-obsidian/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        {/* Brand Monogram and Wordmark */}
-        <a className="group flex items-center gap-3" data-purpose="brand-logo" href="/#home">
-          <div className="flex h-10 w-10 items-center justify-center rounded border border-gold/30 bg-charcoal font-serif text-xl font-semibold tracking-tight text-gold transition-colors group-hover:border-gold">
-            MA
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-serif text-base font-medium tracking-wide text-zinc-100">
-              The Monarch
-            </span>
-            <span className="text-[11px] font-normal uppercase tracking-widest text-zinc-400">
-              Advisors
-            </span>
-          </div>
+        {/* Brand Logo */}
+        <a className="group flex items-center" data-purpose="brand-logo" href="/#home">
+          <img
+            alt="The Monarch Advisors"
+            className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-10"
+            src={monarchLogo}
+          />
         </a>
 
         {/* Centered Navigation Links */}

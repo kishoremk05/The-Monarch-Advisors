@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import monarchLogo from "@/assets/monarch-logo-horizontal.png";
 import { headerNavLinks, monarchOffices } from "@/components/monarch-data";
 
 export function MonarchFooter() {
@@ -19,18 +20,12 @@ export function MonarchFooter() {
         <div className="grid grid-cols-12 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="col-span-12 lg:col-span-4">
-            <a className="group inline-flex items-center gap-3" href="/#home">
-              <div className="flex h-10 w-10 items-center justify-center rounded border border-[#D4AF37]/40 bg-[#121216] font-serif text-lg font-semibold tracking-tight text-[#D4AF37] transition-colors group-hover:border-[#D4AF37]">
-                MA
-              </div>
-              <div className="flex flex-col leading-tight">
-                <span className="font-serif text-base font-medium tracking-wide text-white">
-                  The Monarch
-                </span>
-                <span className="text-[11px] font-normal uppercase tracking-widest text-zinc-400">
-                  Advisors
-                </span>
-              </div>
+            <a className="group inline-flex items-center" href="/#home">
+              <img
+                alt="The Monarch Advisors"
+                className="h-10 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-11"
+                src={monarchLogo}
+              />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A1A1AA]">
               Strategic advisory for ambitious enterprises navigating transformation, capital
