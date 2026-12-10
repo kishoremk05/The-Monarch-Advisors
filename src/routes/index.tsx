@@ -21,7 +21,35 @@ export const Route = createFileRoute("/")({
         content:
           "Independent iGaming advisory for operators, investors, and growth teams across UKGC, Ontario AGCO, and Brazil SPA/MF with 0% vendor kickbacks.",
       },
+      {
+        property: "og:title",
+        content: "The Monarch Advisors | iGaming Consultancy, Regulation & Systems",
+      },
+      {
+        property: "og:description",
+        content:
+          "Vendor-neutral iGaming strategy, operations, payments, and regulatory intelligence with 0% supplier kickbacks.",
+      },
+      { property: "og:url", content: "https://the-monarch-advisors.vercel.app/" },
+      {
+        property: "og:image",
+        content: "https://the-monarch-advisors.vercel.app/monarch-icon.png",
+      },
+      {
+        name: "twitter:title",
+        content: "The Monarch Advisors | iGaming Consultancy, Regulation & Systems",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Vendor-neutral iGaming strategy, operations, payments, and regulatory intelligence with 0% supplier kickbacks.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://the-monarch-advisors.vercel.app/monarch-icon.png",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://the-monarch-advisors.vercel.app/" }],
   }),
   component: Index,
 });

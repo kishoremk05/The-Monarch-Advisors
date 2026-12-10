@@ -78,23 +78,41 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Monarch Advisors | Strategy, Technology & Growth" },
+      { name: "theme-color", content: "#09090B" },
+      { title: "The Monarch Advisors | iGaming Consultancy, Regulation & Systems" },
       {
         name: "description",
         content:
-          "We help companies solve complex challenges, modernize operations, and build scalable, future-ready businesses.",
+          "Independent iGaming advisory for operators, investors, and growth teams across UKGC, Ontario AGCO, and Brazil SPA/MF with 0% vendor kickbacks.",
       },
       { name: "author", content: "The Monarch Advisors" },
       {
+        name: "keywords",
+        content:
+          "iGaming consultancy, PAM decoupling, UKGC, Ontario AGCO, Brazil SPA/MF, M&A due diligence, fractional COO CMO, cashier cascades, The Monarch Advisors",
+      },
+      { property: "og:site_name", content: "The Monarch Advisors" },
+      {
         property: "og:title",
-        content: "The Monarch Advisors | Strategy, Technology & Growth",
+        content: "The Monarch Advisors | iGaming Consultancy, Regulation & Systems",
       },
       {
         property: "og:description",
-        content: "Consulting for ambitious businesses — strategy, technology, and growth.",
+        content:
+          "Vendor-neutral iGaming strategy, operations, payments, and regulatory intelligence with 0% supplier kickbacks.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://the-monarch-advisors.vercel.app/" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "The Monarch Advisors | iGaming Consultancy, Regulation & Systems",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Vendor-neutral iGaming strategy, operations, payments, and regulatory intelligence with 0% supplier kickbacks.",
+      },
     ],
     links: [
       {
@@ -112,6 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
       },
       { rel: "icon", href: "/monarch-icon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/monarch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
