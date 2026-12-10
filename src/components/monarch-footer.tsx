@@ -71,7 +71,7 @@ export function MonarchFooter() {
             </ul>
           </div>
 
-          <div className="col-span-6 md:col-span-3 lg:col-span-3">
+          <div className="col-span-12 min-w-0 sm:col-span-6 md:col-span-3 lg:col-span-3">
             <p className="text-xs font-medium uppercase tracking-widest text-[#D4AF37]">Offices</p>
             <ul className="mt-5 space-y-4 text-sm">
               {monarchOffices.map((office) => (

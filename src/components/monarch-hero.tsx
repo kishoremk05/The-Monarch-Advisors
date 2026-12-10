@@ -90,7 +90,7 @@ export function MonarchHero() {
             {/* 5-Stage Visual Retention Strip */}
             <div className="mt-4 grid grid-cols-5 gap-1.5 border-b border-white/10 pb-4 sm:mt-5 sm:gap-2 sm:pb-5">
               {marginStages.map((item) => (
-                <div className="flex flex-col justify-end" key={item.short}>
+                <div className="flex min-w-0 flex-col justify-end" key={item.short}>
                   <div className="mb-1.5 flex h-10 items-end rounded bg-white/[0.03] p-1 sm:mb-2 sm:h-12">
                     <div
                       className="w-full rounded-sm bg-gradient-to-t from-[#B8933A] to-[#E2C275]"
@@ -100,7 +100,7 @@ export function MonarchHero() {
                   <p className="font-serif text-xs font-medium tabular-nums text-gold-light sm:text-sm">
                     {item.metric}
                   </p>
-                  <p className="truncate text-[9px] text-zinc-400 sm:text-[10px]">
+                  <p className="truncate text-[9px] leading-tight text-zinc-400 sm:text-[10px]">
                     {item.short.replace(`${item.metric} `, "")}
                   </p>
                 </div>

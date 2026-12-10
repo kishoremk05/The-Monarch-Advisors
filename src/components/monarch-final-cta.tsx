@@ -31,11 +31,13 @@ export function MonarchFinalCta() {
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
           <a
-            className="inline-flex w-full items-center justify-center gap-2 rounded bg-obsidian px-5 py-3.5 text-xs font-medium text-[#FFFFFF] shadow-lg shadow-gold/15 transition-transform hover:-translate-y-0.5 sm:w-auto sm:gap-2.5 sm:px-7 sm:text-sm"
+            className="inline-flex w-full max-w-full min-w-0 items-center justify-center gap-2 rounded bg-obsidian px-4 py-3.5 text-xs font-medium text-[#FFFFFF] shadow-lg shadow-gold/15 transition-transform hover:-translate-y-0.5 sm:w-auto sm:gap-2.5 sm:px-7 sm:text-sm"
             href={`mailto:${monarchBrand.email}?subject=Executive%20Briefing%20Request`}
           >
-            <span className="truncate">Request Briefing: {monarchBrand.email}</span>
-            <span aria-hidden="true">→</span>
+            <span className="min-w-0 truncate">Request Briefing: {monarchBrand.email}</span>
+            <span aria-hidden="true" className="shrink-0">
+              →
+            </span>
           </a>
           <Link
             className="inline-flex w-full items-center justify-center gap-2 rounded border border-obsidian/30 bg-white/85 px-6 py-3.5 text-sm font-medium text-obsidian transition-colors hover:border-obsidian sm:w-auto"
