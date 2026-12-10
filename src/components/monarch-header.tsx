@@ -9,11 +9,11 @@ export function MonarchHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-obsidian/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <Link className="group flex items-center" data-purpose="brand-logo" to="/">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
+        <Link className="group flex min-w-0 items-center" data-purpose="brand-logo" to="/">
           <img
             alt="The Monarch Advisors"
-            className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-10"
+            className="h-7 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-9 lg:h-10"
             src={monarchLogo}
           />
         </Link>
@@ -44,9 +44,9 @@ export function MonarchHeader() {
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
-            className="inline-flex items-center gap-2 rounded border border-gold/50 bg-charcoal/80 px-4 py-2 text-xs font-medium uppercase tracking-widest text-gold-light transition-all hover:border-gold hover:bg-gold/10"
+            className="inline-flex items-center gap-1.5 rounded border border-gold/50 bg-charcoal/80 px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-gold-light transition-all hover:border-gold hover:bg-gold/10 sm:gap-2 sm:px-4 sm:py-2 sm:text-xs sm:tracking-widest"
             to="/contact"
           >
             <span>Secure Line</span>

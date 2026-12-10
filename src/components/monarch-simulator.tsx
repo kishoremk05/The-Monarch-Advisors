@@ -21,8 +21,8 @@ export function MonarchSimulator() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Applied Sector Model */}
-          <div className="rounded-lg border border-zinc-200 bg-white p-8 lg:col-span-5">
-            <div className="flex items-center justify-between gap-4">
+          <div className="rounded-lg border border-zinc-200 bg-white p-5 sm:p-8 lg:col-span-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9A7B2C]">
                 Applied Sector Model
               </p>
@@ -78,7 +78,7 @@ export function MonarchSimulator() {
           </div>
 
           {/* Royalty Sensitivity Simulator */}
-          <div className="rounded-lg border border-zinc-200 bg-white p-8 lg:col-span-7">
+          <div className="rounded-lg border border-zinc-200 bg-white p-5 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9A7B2C]">

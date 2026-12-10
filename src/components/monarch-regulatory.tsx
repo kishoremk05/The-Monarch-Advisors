@@ -85,7 +85,7 @@ export function MonarchRegulatory() {
             })}
           </div>
 
-          <div className="flex flex-col justify-between rounded-lg border border-white/10 bg-[#111114] p-8 lg:col-span-7">
+          <div className="flex flex-col justify-between rounded-lg border border-white/10 bg-[#111114] p-5 sm:p-8 lg:col-span-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>

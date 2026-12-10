@@ -3,11 +3,11 @@ import { diagnosticRows, engagementTracks } from "@/components/monarch-igaming-d
 export function MonarchDiagnostics() {
   return (
     <section
-      className="border-b border-border-subtle/60 bg-obsidian py-20 lg:py-24"
+      className="border-b border-border-subtle/60 bg-obsidian py-16 lg:py-24"
       id="diagnostics"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        {/* Systemic Diagnostics Table */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Systemic Diagnostics */}
         <div className="max-w-3xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
             Systemic Diagnostics &amp; Audited Operational Benchmarks
@@ -22,8 +22,31 @@ export function MonarchDiagnostics() {
           </p>
         </div>
 
-        <div className="mt-10 overflow-x-auto rounded-lg border border-white/10 bg-[#111114]">
-          <table className="w-full min-w-[680px] text-left text-sm">
+        {/* Mobile Cards */}
+        <div className="mt-8 space-y-4 md:hidden">
+          {diagnosticRows.map((row) => (
+            <div className="rounded-lg border border-white/10 bg-[#111114] p-5" key={row.leak}>
+              <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+                <h3 className="font-serif text-base font-medium text-zinc-100">{row.leak}</h3>
+                <span className="shrink-0 text-xs font-medium text-gold-light">{row.impact}</span>
+              </div>
+              <div className="mt-3 space-y-2 text-xs">
+                <p className="text-zinc-400">
+                  <span className="font-medium text-zinc-300">Baseline: </span>
+                  {row.baseline}
+                </p>
+                <p className="text-zinc-300">
+                  <span className="font-medium text-gold">Target: </span>
+                  {row.target}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="mt-10 hidden overflow-x-auto rounded-lg border border-white/10 bg-[#111114] md:block">
+          <table className="w-full text-left text-sm">
             <thead className="border-b border-white/10 bg-charcoal text-[11px] uppercase tracking-wider text-gold">
               <tr>
                 <th className="px-6 py-4 font-medium">Operational Leak</th>
@@ -48,7 +71,7 @@ export function MonarchDiagnostics() {
         </div>
 
         {/* Commercial Terms & Scope */}
-        <div className="mt-20 max-w-3xl">
+        <div className="mt-16 max-w-3xl lg:mt-20">
           <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
             Commercial Terms &amp; Scope
           </p>
@@ -61,8 +84,27 @@ export function MonarchDiagnostics() {
           </p>
         </div>
 
-        <div className="mt-10 overflow-x-auto rounded-lg border border-white/10 bg-[#111114]">
-          <table className="w-full min-w-[720px] text-left text-sm">
+        {/* Mobile Cards */}
+        <div className="mt-8 space-y-4 md:hidden">
+          {engagementTracks.map((item) => (
+            <div className="rounded-lg border border-white/10 bg-[#111114] p-5" key={item.track}>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <h3 className="font-serif text-base font-medium text-zinc-100">{item.track}</h3>
+                <span className="rounded bg-charcoal px-2.5 py-0.5 text-[11px] text-zinc-300">
+                  {item.timeline}
+                </span>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-zinc-400">{item.scope}</p>
+              <p className="mt-3 border-t border-white/10 pt-2.5 text-xs font-medium text-gold-light">
+                {item.commercial}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="mt-10 hidden overflow-x-auto rounded-lg border border-white/10 bg-[#111114] md:block">
+          <table className="w-full text-left text-sm">
             <thead className="border-b border-white/10 bg-charcoal text-[11px] uppercase tracking-wider text-gold">
               <tr>
                 <th className="px-6 py-4 font-medium">Engagement Track</th>

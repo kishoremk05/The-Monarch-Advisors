@@ -100,7 +100,7 @@ export function MonarchPractices() {
             })}
           </div>
 
-          <div className="mt-6 grid grid-cols-1 items-center gap-8 rounded-lg border border-zinc-200 bg-white p-8 lg:grid-cols-12">
+          <div className="mt-6 grid grid-cols-1 items-center gap-6 rounded-lg border border-zinc-200 bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A7B2C]">
                 {currentScope.eyebrow}
