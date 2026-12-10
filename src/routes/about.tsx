@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DriftContact } from "@/components/drift-contact";
 import {
   firmPrinciples,
   leadershipTeam,
   officeLocations,
 } from "@/components/drift-consultancy-content";
-import { DriftReveal } from "@/components/drift-motion";
-import { MonarchPageHeader } from "@/components/monarch-page-header";
+import { MonarchFinalCta } from "@/components/monarch-final-cta";
+import { MonarchFooter } from "@/components/monarch-footer";
+import { MonarchHeader } from "@/components/monarch-header";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -24,116 +24,104 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <MonarchPageHeader
-        description="Founded on a simple conviction: the highest-stakes strategic decisions deserve senior judgment, intellectual honesty, and calm execution—without the overhead of traditional consulting."
-        eyebrow="About the firm"
-        title={
-          <>
-            Senior counsel built for{" "}
-            <em className="font-serif italic">defining inflection points.</em>
-          </>
-        }
-      />
-
-      <section aria-labelledby="principles-heading" className="bg-drift-ivory px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl">
-          <DriftReveal className="mb-12">
-            <p className="mb-4 text-sm font-medium uppercase text-muted-foreground">
-              How we operate
+    <div className="min-h-screen bg-obsidian text-zinc-100">
+      <MonarchHeader />
+      <main>
+        <section className="border-b border-border-subtle/60 py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
+              About the Firm
             </p>
-            <h2
-              className="max-w-2xl text-3xl font-normal leading-tight text-drift-espresso sm:text-4xl"
-              id="principles-heading"
-            >
+            <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-[1.12] text-zinc-100 sm:text-5xl">
+              Senior counsel built for{" "}
+              <span className="text-gold-gradient">defining inflection points.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400">
+              Founded on a simple conviction: the highest-stakes strategic decisions deserve senior
+              judgment, intellectual honesty, and calm execution—without traditional consulting
+              overhead.
+            </p>
+          </div>
+        </section>
+
+        <section className="border-b border-zinc-200 bg-[#F5F5F3] py-20 text-[#09090B]">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#9A7B2C]">
+              How We Operate
+            </p>
+            <h2 className="mt-2.5 font-serif text-3xl font-medium sm:text-4xl">
               Three principles that shape every mandate.
             </h2>
-          </DriftReveal>
-
-          <div className="grid gap-10 md:grid-cols-3">
-            {firmPrinciples.map((principle, index) => (
-              <DriftReveal delay={index * 0.08} key={principle.number}>
-                <article className="border-t border-drift-muted pt-6">
-                  <p className="mb-5 text-sm text-muted-foreground">{principle.number}</p>
-                  <h3 className="mb-3 text-xl font-medium text-drift-espresso">
-                    {principle.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              {firmPrinciples.map((principle) => (
+                <article className="border-t border-zinc-300 pt-6" key={principle.number}>
+                  <span className="font-serif text-xl text-[#9A7B2C]">{principle.number}</span>
+                  <h3 className="mt-3 font-serif text-xl font-medium">{principle.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
                     {principle.description}
                   </p>
                 </article>
-              </DriftReveal>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section aria-labelledby="leadership-heading" className="bg-drift-cream px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl">
-          <DriftReveal className="mb-12">
-            <p className="mb-4 text-sm font-medium uppercase text-muted-foreground">Leadership</p>
-            <h2
-              className="max-w-2xl text-3xl font-normal leading-tight text-drift-espresso sm:text-4xl"
-              id="leadership-heading"
-            >
+        <section className="border-b border-border-subtle/60 bg-obsidian py-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
+              Leadership
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-zinc-100 sm:text-4xl">
               Managing Partners who stay in the room.
             </h2>
-          </DriftReveal>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {leadershipTeam.map((partner, index) => (
-              <DriftReveal delay={index * 0.1} key={partner.name}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-drift-muted bg-drift-ivory p-7">
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {leadershipTeam.map((partner) => (
+                <article
+                  className="flex flex-col justify-between rounded-lg border border-white/10 bg-[#111114] p-7"
+                  key={partner.name}
+                >
                   <div>
-                    <h3 className="text-2xl font-normal text-drift-espresso">{partner.name}</h3>
-                    <p className="mt-1 text-sm font-medium text-muted-foreground">{partner.role}</p>
-                    <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                      {partner.bio}
+                    <h3 className="font-serif text-2xl font-medium text-zinc-100">
+                      {partner.name}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gold">
+                      {partner.role}
                     </p>
+                    <p className="mt-4 text-sm leading-relaxed text-zinc-400">{partner.bio}</p>
                   </div>
-                  <div className="mt-7 border-t border-drift-muted pt-4">
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground">Focus</p>
-                    <p className="mt-1 text-sm font-medium text-drift-espresso">{partner.focus}</p>
+                  <div className="mt-6 border-t border-white/10 pt-4">
+                    <p className="text-[11px] uppercase tracking-wider text-zinc-500">Focus</p>
+                    <p className="mt-1 text-sm text-zinc-200">{partner.focus}</p>
                   </div>
                 </article>
-              </DriftReveal>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section
-        aria-labelledby="offices-heading"
-        className="bg-drift-band px-6 py-20 text-drift-band-text md:py-28"
-      >
-        <div className="mx-auto max-w-6xl">
-          <DriftReveal className="mb-12">
-            <p className="mb-4 text-sm font-medium uppercase text-drift-white-soft">
-              Global presence
+        <section className="border-b border-border-subtle/60 bg-charcoal py-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
+              Global Presence
             </p>
-            <h2
-              className="max-w-2xl text-3xl font-normal leading-tight text-drift-band-text sm:text-4xl"
-              id="offices-heading"
-            >
+            <h2 className="mt-3 font-serif text-3xl font-medium text-zinc-100 sm:text-4xl">
               Advising leadership teams across three financial capitals.
             </h2>
-          </DriftReveal>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {officeLocations.map((office, index) => (
-              <DriftReveal delay={index * 0.08} key={office.city}>
-                <div className="border-t border-drift-white-faint pt-6">
-                  <h3 className="font-serif text-3xl italic text-drift-white">{office.city}</h3>
-                  <p className="mt-3 text-sm text-drift-white-soft">{office.address}</p>
-                  <p className="mt-1 text-sm text-drift-white-muted">{office.region}</p>
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              {officeLocations.map((office) => (
+                <div className="border-t border-white/10 pt-6" key={office.city}>
+                  <h3 className="font-serif text-2xl text-gold-light">{office.city}</h3>
+                  <p className="mt-2 text-sm text-zinc-300">{office.address}</p>
+                  <p className="mt-1 text-xs text-zinc-500">{office.region}</p>
                 </div>
-              </DriftReveal>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <DriftContact />
-    </main>
+        <MonarchFinalCta />
+      </main>
+      <MonarchFooter />
+    </div>
   );
 }

@@ -1,15 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import {
-  advisoryServices,
-  brandInfo,
-  officeLocations,
-} from "@/components/drift-consultancy-content";
-import { DriftReveal } from "@/components/drift-motion";
 import { MonarchFooter } from "@/components/monarch-footer";
-import { MonarchPageHeader } from "@/components/monarch-page-header";
-import { Button } from "@/components/ui/button";
+import { MonarchHeader } from "@/components/monarch-header";
+import { monarchOffices, serviceOfferings } from "@/components/monarch-data";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -18,7 +11,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Start a confidential conversation with a Managing Partner at The Monarch Advisors.",
+          "Start a confidential consultation with a Managing Partner at The Monarch Advisors.",
       },
     ],
   }),
@@ -29,217 +22,195 @@ function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [organization, setOrganization] = useState("");
-  const [practice, setPractice] = useState<string>(advisoryServices[0].title);
+  const [service, setService] = useState<string>(serviceOfferings[0].title);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setSubmitted(true);
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <MonarchPageHeader
-        description="Every engagement begins with a confidential conversation with a Managing Partner. Share what you are navigating and we will respond within one business day."
-        eyebrow="Start a conversation"
-        title={
-          <>
-            Let’s discuss what <em className="font-serif italic">comes next.</em>
-          </>
-        }
-      />
+    <div className="min-h-screen bg-obsidian text-zinc-100">
+      <MonarchHeader />
+      <main className="py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
+              Let’s Talk
+            </p>
+            <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.12] text-zinc-100 sm:text-5xl">
+              Book a <span className="text-gold-gradient">Consultation</span>
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Discuss your objectives with our partners. Every inquiry is confidential and receives
+              a response within one business day.
+            </p>
+          </div>
 
-      <section aria-labelledby="inquiry-heading" className="bg-drift-ivory px-6 py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-          <DriftReveal>
-            <h2
-              className="text-2xl font-normal text-drift-espresso sm:text-3xl"
-              id="inquiry-heading"
-            >
-              Confidential inquiry
-            </h2>
-
-            {submitted ? (
-              <div className="mt-8 rounded-2xl border border-drift-muted bg-drift-cream p-8">
-                <CheckCircle2 aria-hidden="true" className="text-drift-espresso" size={28} />
-                <h3 className="mt-4 text-2xl font-normal text-drift-espresso">
-                  Thank you, {name}.
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  Your inquiry regarding{" "}
-                  <span className="font-medium text-drift-espresso">{practice}</span> has been
-                  received. A Managing Partner will reach out to{" "}
-                  <span className="font-medium text-drift-espresso">{email}</span> within one
-                  business day.
-                </p>
-                <Button
-                  className="mt-6"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName("");
-                    setEmail("");
-                    setOrganization("");
-                    setMessage("");
-                  }}
-                  type="button"
-                  variant="driftDarkPill"
-                >
-                  Send another inquiry
-                </Button>
-              </div>
-            ) : (
-              <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <label
-                      className="mb-2 block text-sm font-medium text-drift-espresso"
-                      htmlFor="contact-name"
-                    >
-                      Full name
-                    </label>
-                    <input
-                      className="w-full rounded-xl border border-drift-muted bg-drift-cream/40 px-4 py-3 text-sm text-drift-espresso placeholder:text-muted-foreground focus:border-drift-espresso focus:outline-none"
-                      id="contact-name"
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Jordan Mercer"
-                      required
-                      type="text"
-                      value={name}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      className="mb-2 block text-sm font-medium text-drift-espresso"
-                      htmlFor="contact-email"
-                    >
-                      Work email
-                    </label>
-                    <input
-                      className="w-full rounded-xl border border-drift-muted bg-drift-cream/40 px-4 py-3 text-sm text-drift-espresso placeholder:text-muted-foreground focus:border-drift-espresso focus:outline-none"
-                      id="contact-email"
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="jordan@company.com"
-                      required
-                      type="email"
-                      value={email}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <label
-                      className="mb-2 block text-sm font-medium text-drift-espresso"
-                      htmlFor="contact-org"
-                    >
-                      Organization
-                    </label>
-                    <input
-                      className="w-full rounded-xl border border-drift-muted bg-drift-cream/40 px-4 py-3 text-sm text-drift-espresso placeholder:text-muted-foreground focus:border-drift-espresso focus:outline-none"
-                      id="contact-org"
-                      onChange={(e) => setOrganization(e.target.value)}
-                      placeholder="Company or Fund"
-                      type="text"
-                      value={organization}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      className="mb-2 block text-sm font-medium text-drift-espresso"
-                      htmlFor="contact-practice"
-                    >
-                      Area of focus
-                    </label>
-                    <select
-                      className="w-full rounded-xl border border-drift-muted bg-drift-cream/40 px-4 py-3 text-sm text-drift-espresso focus:border-drift-espresso focus:outline-none"
-                      id="contact-practice"
-                      onChange={(e) => setPractice(e.target.value)}
-                      value={practice}
-                    >
-                      {advisoryServices.map((service) => (
-                        <option key={service.number} value={service.title}>
-                          {service.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    className="mb-2 block text-sm font-medium text-drift-espresso"
-                    htmlFor="contact-message"
+          <div className="mt-14 grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              {submitted ? (
+                <div className="rounded-lg border border-gold/40 bg-charcoal p-8">
+                  <h2 className="font-serif text-2xl font-medium text-gold-light">
+                    Thank you, {name}.
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                    Your inquiry regarding <strong className="text-zinc-100">{service}</strong> has
+                    been received. A Managing Partner will reach out to{" "}
+                    <strong className="text-zinc-100">{email}</strong> within one business day.
+                  </p>
+                  <button
+                    className="btn-gold-gradient mt-6 cursor-pointer rounded px-5 py-2.5 text-xs font-semibold text-obsidian"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setName("");
+                      setEmail("");
+                      setOrganization("");
+                      setMessage("");
+                    }}
+                    type="button"
                   >
-                    Context &amp; timeline
-                  </label>
-                  <textarea
-                    className="min-h-36 w-full rounded-xl border border-drift-muted bg-drift-cream/40 px-4 py-3 text-sm text-drift-espresso placeholder:text-muted-foreground focus:border-drift-espresso focus:outline-none"
-                    id="contact-message"
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Briefly describe the strategic decision, transaction, or timeline you are working toward."
-                    required
-                    value={message}
-                  />
+                    Send Another Inquiry
+                  </button>
                 </div>
-
-                <Button className="px-6 py-3" type="submit" variant="driftDarkPill">
-                  Request a partner call <ArrowUpRight aria-hidden="true" size={16} />
-                </Button>
-              </form>
-            )}
-          </DriftReveal>
-
-          <DriftReveal className="space-y-8" delay={0.12}>
-            <div className="rounded-2xl border border-drift-muted bg-drift-cream/60 p-8">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Direct counsel
-              </p>
-              <div className="mt-5 space-y-4 text-sm text-drift-espresso">
-                <a
-                  className="flex items-center gap-3 hover:text-muted-foreground"
-                  href={`mailto:${brandInfo.email}`}
+              ) : (
+                <form
+                  className="space-y-6 rounded-lg border border-white/10 bg-[#111114] p-8"
+                  onSubmit={handleSubmit}
                 >
-                  <Mail aria-hidden="true" size={16} />
-                  <span>{brandInfo.email}</span>
-                </a>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label
+                        className="mb-2 block text-xs font-medium text-zinc-300"
+                        htmlFor="c-name"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        className="w-full rounded border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-gold focus:outline-none"
+                        id="c-name"
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Jordan Mercer"
+                        required
+                        type="text"
+                        value={name}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        className="mb-2 block text-xs font-medium text-zinc-300"
+                        htmlFor="c-email"
+                      >
+                        Work Email
+                      </label>
+                      <input
+                        className="w-full rounded border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-gold focus:outline-none"
+                        id="c-email"
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="jordan@company.com"
+                        required
+                        type="email"
+                        value={email}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label
+                        className="mb-2 block text-xs font-medium text-zinc-300"
+                        htmlFor="c-org"
+                      >
+                        Organization
+                      </label>
+                      <input
+                        className="w-full rounded border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-gold focus:outline-none"
+                        id="c-org"
+                        onChange={(e) => setOrganization(e.target.value)}
+                        placeholder="Company or Fund"
+                        type="text"
+                        value={organization}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        className="mb-2 block text-xs font-medium text-zinc-300"
+                        htmlFor="c-service"
+                      >
+                        Practice Area
+                      </label>
+                      <select
+                        className="w-full rounded border border-white/10 bg-[#18181c] px-4 py-3 text-sm text-zinc-100 focus:border-gold focus:outline-none"
+                        id="c-service"
+                        onChange={(e) => setService(e.target.value)}
+                        value={service}
+                      >
+                        {serviceOfferings.map((item) => (
+                          <option key={item.number} value={item.title}>
+                            {item.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-xs font-medium text-zinc-300" htmlFor="c-msg">
+                      Objectives &amp; Timeline
+                    </label>
+                    <textarea
+                      className="min-h-36 w-full rounded border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-gold focus:outline-none"
+                      id="c-msg"
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Briefly describe your goals, challenges, and timeline."
+                      required
+                      value={message}
+                    />
+                  </div>
+
+                  <button
+                    className="btn-gold-gradient inline-flex cursor-pointer items-center gap-2.5 rounded px-6 py-3 text-sm font-medium text-obsidian shadow-lg shadow-gold/10"
+                    type="submit"
+                  >
+                    <span>Book a Consultation</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+              )}
+            </div>
+
+            <div className="space-y-6 lg:col-span-5">
+              <div className="rounded-lg border border-white/10 bg-[#111114] p-7">
+                <p className="text-xs font-medium uppercase tracking-widest text-gold">
+                  Direct Counsel
+                </p>
                 <a
-                  className="flex items-center gap-3 hover:text-muted-foreground"
-                  href={`tel:${brandInfo.phone.replace(/[^+\d]/g, "")}`}
+                  className="mt-4 block text-sm font-medium text-zinc-200 underline-offset-4 hover:text-gold-light hover:underline"
+                  href="mailto:advisory@monarchadvisors.com"
                 >
-                  <Phone aria-hidden="true" size={16} />
-                  <span>{brandInfo.phone}</span>
+                  advisory@monarchadvisors.com
                 </a>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-drift-muted bg-drift-cream/60 p-8">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Offices
-              </p>
-              <ul className="mt-5 space-y-5">
-                {officeLocations.map((office) => (
-                  <li className="flex items-start gap-3 text-sm" key={office.city}>
-                    <MapPin
-                      aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-muted-foreground"
-                      size={16}
-                    />
-                    <div>
-                      <p className="font-medium text-drift-espresso">{office.city}</p>
-                      <p className="text-muted-foreground">{office.address}</p>
-                      <p className="text-muted-foreground">{office.region}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <div className="rounded-lg border border-white/10 bg-[#111114] p-7">
+                <p className="text-xs font-medium uppercase tracking-widest text-gold">Offices</p>
+                <ul className="mt-5 space-y-4 text-sm">
+                  {monarchOffices.map((office) => (
+                    <li key={office.city}>
+                      <p className="font-medium text-zinc-200">{office.city}</p>
+                      <p className="mt-0.5 text-xs text-zinc-400">{office.address}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </DriftReveal>
+          </div>
         </div>
-      </section>
-
+      </main>
       <MonarchFooter />
-    </main>
+    </div>
   );
 }

@@ -78,21 +78,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Monarch Advisors — Independent Strategy & Executive Advisory" },
+      { title: "The Monarch Advisors | Strategy, Technology & Growth" },
       {
         name: "description",
         content:
-          "The Monarch Advisors is an independent strategy consultancy advising leadership teams and boards on growth, M&A, and transformation.",
+          "We help companies solve complex challenges, modernize operations, and build scalable, future-ready businesses.",
       },
       { name: "author", content: "The Monarch Advisors" },
       {
         property: "og:title",
-        content: "The Monarch Advisors — Independent Strategy & Executive Advisory",
+        content: "The Monarch Advisors | Strategy, Technology & Growth",
       },
       {
         property: "og:description",
-        content:
-          "Independent strategy consultancy helping executive teams and boards navigate defining decisions.",
+        content: "Consulting for ambitious businesses — strategy, technology, and growth.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -110,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
@@ -123,16 +122,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html className="dark" lang="en" suppressHydrationWarning>
+    <html className="dark scroll-smooth" lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("monarch-theme");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`,
-          }}
-        />
         <HeadContent />
       </head>
-      <body>
+      <body className="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold/30 selection:text-gold-light">
         {children}
         <Scripts />
       </body>
