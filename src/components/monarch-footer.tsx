@@ -16,23 +16,23 @@ export function MonarchFooter() {
   }
 
   return (
-    <footer className="border-t border-[#D4AF37]/25 bg-[#09090B] pt-20 pb-12">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-12 gap-10 lg:gap-12">
-          <div className="col-span-12 lg:col-span-4">
+    <footer className="border-t border-[#D4AF37]/25 bg-[#09090B] pt-14 pb-10 sm:pt-20 sm:pb-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-4">
             <Link className="group inline-flex items-center" to="/">
               <img
                 alt="The Monarch Advisors"
-                className="h-10 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-11"
+                className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-11"
                 src={monarchLogo}
               />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A1A1AA]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A1A1AA] sm:mt-5">
               {monarchBrand.tagline}
             </p>
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <a
-                className="text-sm font-medium text-zinc-200 underline-offset-4 transition-colors hover:text-[#D4AF37] hover:underline"
+                className="break-all text-sm font-medium text-zinc-200 underline-offset-4 transition-colors hover:text-[#D4AF37] hover:underline sm:break-normal"
                 href={`mailto:${monarchBrand.email}`}
               >
                 {monarchBrand.email}
@@ -40,9 +40,9 @@ export function MonarchFooter() {
             </div>
           </div>
 
-          <div className="col-span-6 md:col-span-3 lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <p className="text-xs font-medium uppercase tracking-widest text-[#D4AF37]">Advisory</p>
-            <ul className="mt-5 space-y-3 text-sm text-[#A1A1AA]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AA] sm:mt-5 sm:space-y-3">
               <li>
                 <Link className="transition-colors hover:text-[#D4AF37]" to="/services">
                   iGaming Consulting
@@ -71,9 +71,9 @@ export function MonarchFooter() {
             </ul>
           </div>
 
-          <div className="col-span-12 min-w-0 sm:col-span-6 md:col-span-3 lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <p className="text-xs font-medium uppercase tracking-widest text-[#D4AF37]">Offices</p>
-            <ul className="mt-5 space-y-4 text-sm">
+            <ul className="mt-4 space-y-3.5 text-sm sm:mt-5 sm:space-y-4">
               {monarchOffices.map((office) => (
                 <li key={office.city}>
                   <p className="font-medium text-zinc-200">{office.city}</p>
@@ -83,11 +83,11 @@ export function MonarchFooter() {
             </ul>
           </div>
 
-          <div className="col-span-12 md:col-span-6 lg:col-span-3">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-3">
             <p className="text-xs font-medium uppercase tracking-widest text-[#D4AF37]">
               Executive Briefing
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-[#A1A1AA]">
+            <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:mt-5">
               Quarterly intelligence on statutory shifts, PAM architecture, and unit economics.
             </p>
             {subscribed ? (
@@ -109,7 +109,7 @@ export function MonarchFooter() {
                   value={email}
                 />
                 <button
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold tracking-wide text-[#09090B] transition-colors hover:bg-[#E2C275]"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold tracking-wide text-[#09090B] transition-colors hover:bg-[#E2C275]"
                   type="submit"
                 >
                   <span>Subscribe</span>
@@ -120,11 +120,11 @@ export function MonarchFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:mt-16 sm:flex-row sm:pt-8 sm:text-left">
           <p className="text-xs text-[#71717A]">
             © {new Date().getFullYear()} {monarchBrand.name} · 100% Vendor-Neutral Advisory
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#71717A]">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#71717A] sm:justify-end">
             <Link className="transition-colors hover:text-zinc-300" to="/about">
               Authority
             </Link>
