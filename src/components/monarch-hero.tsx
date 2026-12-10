@@ -26,7 +26,7 @@ export function MonarchHero() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-6">
             <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
@@ -67,8 +67,8 @@ export function MonarchHero() {
 
           {/* Right Column: Audited Margin Architecture */}
           <div className="rounded-lg border border-white/10 bg-[#111114]/95 p-6 backdrop-blur-sm lg:col-span-6 lg:p-7">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
-              <div>
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+              <div className="min-w-0">
                 <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold">
                   Audited Margin Architecture
                 </p>
@@ -76,35 +76,62 @@ export function MonarchHero() {
                   GGR-to-EBITDA Margin Retention Path
                 </h2>
               </div>
-              <div className="text-right">
+              <div className="shrink-0 text-right">
                 <p className="text-[10px] uppercase tracking-wider text-zinc-400">
                   Audited Ceiling
                 </p>
-                <p className="font-serif text-2xl font-medium text-gold-light">10x–12x</p>
+                <p className="font-serif text-2xl font-medium tabular-nums text-gold-light">
+                  10x–12x
+                </p>
                 <p className="text-[11px] text-zinc-500">Target EV/EBITDA (vs. 6x turnkey)</p>
               </div>
             </div>
 
-            {/* Retention Bars */}
-            <div className="mt-5 space-y-3">
+            {/* 5-Stage Visual Retention Strip */}
+            <div className="mt-5 grid grid-cols-5 gap-2 border-b border-white/10 pb-5">
               {marginStages.map((item) => (
-                <div className="space-y-1" key={item.stage}>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-zinc-200">{item.stage}</span>
-                    <span className="font-serif font-medium text-gold-light">{item.metric}</span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/5">
+                <div className="flex flex-col justify-end" key={item.short}>
+                  <div className="mb-2 flex h-12 items-end rounded bg-white/[0.03] p-1">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#B8933A] to-[#E2C275]"
-                      style={{ width: item.width }}
+                      className="w-full rounded-sm bg-gradient-to-t from-[#B8933A] to-[#E2C275]"
+                      style={{ height: item.width }}
                     />
                   </div>
-                  <p className="text-[11px] text-zinc-400">{item.context}</p>
+                  <p className="font-serif text-sm font-medium tabular-nums text-gold-light">
+                    {item.metric}
+                  </p>
+                  <p className="truncate text-[10px] text-zinc-400">
+                    {item.short.replace(`${item.metric} `, "")}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-zinc-400">
+            {/* Aligned Stage / Metric / Context Table */}
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-white/10 text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+                    <th className="py-2 pr-3 font-medium">Stage</th>
+                    <th className="w-16 py-2 px-2 text-right font-medium">Metric</th>
+                    <th className="py-2 pl-4 font-medium">Context</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-xs">
+                  {marginStages.map((item) => (
+                    <tr className="align-top" key={item.stage}>
+                      <td className="py-2.5 pr-3 font-medium text-zinc-200">{item.stage}</td>
+                      <td className="py-2.5 px-2 text-right font-serif font-medium tabular-nums text-gold-light">
+                        {item.metric}
+                      </td>
+                      <td className="py-2.5 pl-4 leading-snug text-zinc-400">{item.context}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-zinc-400">
               <span>Monarch Audit Corpus · Verified Dec 2026</span>
               <Link className="font-medium text-gold-light hover:underline" to="/work">
                 % Retained Net Yield · Formulas →
