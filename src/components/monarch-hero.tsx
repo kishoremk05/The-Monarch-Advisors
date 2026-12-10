@@ -5,50 +5,50 @@ import { heroPillars, marginStages } from "@/components/monarch-igaming-data";
 export function MonarchHero() {
   return (
     <section
-      className="relative overflow-hidden border-b border-border-subtle/60 pt-14 pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-hidden border-b border-border-subtle/60 pt-8 pb-14 lg:pt-10 lg:pb-16"
       id="home"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-gold/5 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-gold/10 blur-3xl"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden"
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <img
           alt="Modern dark architectural structure with warm gold lighting"
-          className="h-full w-full object-cover object-center opacity-40"
+          className="h-full w-full object-cover object-center opacity-70"
           src={monarchImages.heroArch}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/90 to-[#09090B]/75" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/95 via-[#09090B]/70 to-[#09090B]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/55" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column */}
           <div className="lg:col-span-6">
-            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
+            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
               iGaming · Regulation · Growth · AI · Systems
             </p>
-            <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-zinc-100 sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-zinc-100 sm:text-5xl lg:text-[3.1rem]">
               iGaming Consultancy for{" "}
               <span className="text-gold-gradient">Operators, Investors &amp; Growth Teams</span>
             </h1>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-[15px]">
               The Monarch Advisors is an independent iGaming advisory delivering strategy,
               operations, product, data, and regulatory intelligence—vendor-neutral counsel across
-              UKGC, Ontario AGCO, and Brazil SPA/MF to build, scale, and increase enterprise value
-              with 0% supplier kickbacks.
+              UKGC, Ontario AGCO, and Brazil SPA/MF with 0% supplier kickbacks.
             </p>
-            <p className="mt-4 text-xs tracking-wide text-zinc-400">
-              Sovereign Architecture <span className="mx-1 text-gold">·</span> Zero Vendor Kickbacks{" "}
-              <span className="mx-1 text-gold">·</span> 12+ Years C-Level Execution{" "}
-              <span className="mx-1 text-gold">·</span> Bilateral NDA Governance
-            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-300">
+              <span>Sovereign Architecture</span>
+              <span className="text-gold">·</span>
+              <span>Zero Vendor Kickbacks</span>
+              <span className="text-gold">·</span>
+              <span>12+ Years C-Level Execution</span>
+              <span className="text-gold">·</span>
+              <span>Bilateral NDA</span>
+            </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 className="btn-gold-gradient inline-flex items-center gap-2.5 rounded px-6 py-3 text-sm font-medium text-obsidian shadow-lg shadow-gold/10 transition-transform hover:-translate-y-0.5"
                 to="/contact"
@@ -141,7 +141,7 @@ export function MonarchHero() {
         </div>
 
         {/* 4 Bottom Pillar Strip */}
-        <div className="mt-12 grid grid-cols-1 gap-4 border-t border-border-subtle/80 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 border-t border-border-subtle/80 pt-6 sm:grid-cols-2 lg:grid-cols-4">
           {heroPillars.map((pillar) => (
             <Link
               className="group rounded border border-white/10 bg-[#111114]/80 p-4 transition-colors hover:border-gold/40"
