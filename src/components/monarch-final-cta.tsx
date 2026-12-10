@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { monarchImages } from "@/components/monarch-data";
+import { monarchBrand } from "@/components/monarch-igaming-data";
 
 export function MonarchFinalCta() {
   return (
@@ -15,27 +16,37 @@ export function MonarchFinalCta() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/45 via-white/20 to-white/55"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/35 to-white/65"
       />
       <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
         <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#9A7B2C]">
-          Let’s Talk
+          Confidential Boardroom Engagement
         </p>
         <h2 className="mt-3 font-serif text-3xl font-medium text-obsidian sm:text-4xl lg:text-[2.75rem]">
-          Turn Your Goals Into Measurable Results
+          Initiate Executive Advisory Liaison
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-[#52525B] sm:text-base">
-          Discuss your challenges with our experts and explore how we can help.
+          Protect your balance sheet, audit cashier leakages, and secure platform sovereignty.
+          Connect directly with The Monarch Advisors under strict bilateral NDA.
         </p>
-        <div className="mt-8">
-          <Link
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <a
             className="inline-flex items-center gap-2.5 rounded bg-obsidian px-7 py-3.5 text-sm font-medium text-[#FFFFFF] shadow-lg shadow-gold/15 transition-transform hover:-translate-y-0.5"
+            href={`mailto:${monarchBrand.email}?subject=Executive%20Briefing%20Request`}
+          >
+            <span>Request Briefing: {monarchBrand.email}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <Link
+            className="inline-flex items-center gap-2 rounded border border-obsidian/30 bg-white/85 px-6 py-3.5 text-sm font-medium text-obsidian transition-colors hover:border-obsidian"
             to="/contact"
           >
-            <span>Book a Consultation</span>
-            <span aria-hidden="true">→</span>
+            <span>Open Secure Form</span>
           </Link>
         </div>
+        <p className="mt-5 text-[11px] font-medium uppercase tracking-widest text-[#71717A]">
+          100% Commission-Free Practice · Zero Software Reseller Affiliations
+        </p>
       </div>
     </section>
   );

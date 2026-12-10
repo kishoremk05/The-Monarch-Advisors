@@ -1,21 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MonarchApproach } from "@/components/monarch-approach";
-import { MonarchCaseStudies } from "@/components/monarch-case-studies";
+import { MonarchCaseBriefings } from "@/components/monarch-case-briefings";
+import { MonarchDiagnostics } from "@/components/monarch-diagnostics";
+import { MonarchFaq } from "@/components/monarch-faq";
 import { MonarchFinalCta } from "@/components/monarch-final-cta";
 import { MonarchFooter } from "@/components/monarch-footer";
 import { MonarchHeader } from "@/components/monarch-header";
 import { MonarchHero } from "@/components/monarch-hero";
-import { MonarchIndustries } from "@/components/monarch-industries";
-import { MonarchServices } from "@/components/monarch-services";
+import { MonarchPipeline } from "@/components/monarch-pipeline";
+import { MonarchPractices } from "@/components/monarch-practices";
+import { MonarchRegulatory } from "@/components/monarch-regulatory";
+import { MonarchResearch } from "@/components/monarch-research";
+import { MonarchSimulator } from "@/components/monarch-simulator";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Monarch Advisors | Strategy, Technology & Growth" },
+      { title: "The Monarch Advisors | iGaming Consultancy, Regulation & Systems" },
       {
         name: "description",
         content:
-          "We help companies solve complex challenges, modernize operations, and build scalable, future-ready businesses.",
+          "Independent iGaming advisory for operators, investors, and growth teams across UKGC, Ontario AGCO, and Brazil SPA/MF with 0% vendor kickbacks.",
       },
     ],
   }),
@@ -28,10 +32,14 @@ function Index() {
       <MonarchHeader />
       <main>
         <MonarchHero />
-        <MonarchServices />
-        <MonarchIndustries />
-        <MonarchApproach />
-        <MonarchCaseStudies />
+        <MonarchPractices />
+        <MonarchDiagnostics />
+        <MonarchCaseBriefings />
+        <MonarchRegulatory />
+        <MonarchSimulator />
+        <MonarchPipeline />
+        <MonarchResearch />
+        <MonarchFaq />
         <MonarchFinalCta />
       </main>
       <MonarchFooter />

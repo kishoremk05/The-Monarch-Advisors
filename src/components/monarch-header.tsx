@@ -2,42 +2,41 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import monarchLogo from "@/assets/monarch-logo-horizontal.png";
-import { headerNavLinks } from "@/components/monarch-data";
+import { navLinks } from "@/components/monarch-igaming-data";
 
 export function MonarchHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-obsidian/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-obsidian/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        {/* Brand Logo */}
-        <a className="group flex items-center" data-purpose="brand-logo" href="/#home">
+        <Link className="group flex items-center" data-purpose="brand-logo" to="/">
           <img
             alt="The Monarch Advisors"
             className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-10"
             src={monarchLogo}
           />
-        </a>
+        </Link>
 
-        {/* Centered Navigation Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-8 text-sm font-normal text-zinc-300 md:flex"
+          className="hidden items-center gap-7 text-sm font-normal text-zinc-300 md:flex"
         >
-          {headerNavLinks.map((item) =>
-            item.href.startsWith("/#") ? (
+          {navLinks.map((item) =>
+            item.to.startsWith("/#") ? (
               <a
-                className="transition-colors hover:text-gold-light first:text-zinc-100"
-                href={item.href}
+                className="transition-colors hover:text-gold-light"
+                href={item.to}
                 key={item.label}
               >
                 {item.label}
               </a>
             ) : (
               <Link
+                activeProps={{ className: "text-gold-light font-medium" }}
                 className="transition-colors hover:text-gold-light"
                 key={item.label}
-                to={item.href}
+                to={item.to}
               >
                 {item.label}
               </Link>
@@ -45,13 +44,12 @@ export function MonarchHeader() {
           )}
         </nav>
 
-        {/* Right CTA Button & Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
           <Link
-            className="inline-flex items-center gap-2 rounded border border-gold/50 bg-charcoal/80 px-4 py-2 text-xs font-medium tracking-wide text-gold-light transition-all hover:border-gold hover:bg-gold/10"
+            className="inline-flex items-center gap-2 rounded border border-gold/50 bg-charcoal/80 px-4 py-2 text-xs font-medium uppercase tracking-widest text-gold-light transition-all hover:border-gold hover:bg-gold/10"
             to="/contact"
           >
-            <span>Get in Touch</span>
+            <span>Secure Line</span>
             <span aria-hidden="true">→</span>
           </Link>
           <button
@@ -67,7 +65,6 @@ export function MonarchHeader() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
@@ -75,11 +72,11 @@ export function MonarchHeader() {
           id="monarch-mobile-nav"
         >
           <div className="flex flex-col gap-3 text-sm text-zinc-300">
-            {headerNavLinks.map((item) =>
-              item.href.startsWith("/#") ? (
+            {navLinks.map((item) =>
+              item.to.startsWith("/#") ? (
                 <a
                   className="py-1.5 transition-colors hover:text-gold-light"
-                  href={item.href}
+                  href={item.to}
                   key={item.label}
                   onClick={() => setMobileOpen(false)}
                 >
@@ -90,7 +87,7 @@ export function MonarchHeader() {
                   className="py-1.5 transition-colors hover:text-gold-light"
                   key={item.label}
                   onClick={() => setMobileOpen(false)}
-                  to={item.href}
+                  to={item.to}
                 >
                   {item.label}
                 </Link>

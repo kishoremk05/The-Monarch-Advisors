@@ -1,18 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MonarchCaseStudies } from "@/components/monarch-case-studies";
+import { MonarchCaseBriefings } from "@/components/monarch-case-briefings";
 import { MonarchFinalCta } from "@/components/monarch-final-cta";
 import { MonarchFooter } from "@/components/monarch-footer";
 import { MonarchHeader } from "@/components/monarch-header";
-import { MonarchIndustries } from "@/components/monarch-industries";
+import { MonarchPipeline } from "@/components/monarch-pipeline";
+import { MonarchSimulator } from "@/components/monarch-simulator";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Case Studies & Work — The Monarch Advisors" },
+      { title: "Intelligence, Unit Economics & Case Briefings — The Monarch Advisors" },
       {
         name: "description",
         content:
-          "Selected engagements where strategy, architecture, and execution delivered measurable enterprise transformation.",
+          "Audited performance milestones, royalty sensitivity simulator, and 12-node execution pipeline.",
       },
     ],
   }),
@@ -24,8 +25,9 @@ function WorkPage() {
     <div className="min-h-screen bg-obsidian text-zinc-100">
       <MonarchHeader />
       <main>
-        <MonarchCaseStudies />
-        <MonarchIndustries />
+        <MonarchCaseBriefings />
+        <MonarchSimulator />
+        <MonarchPipeline />
         <MonarchFinalCta />
       </main>
       <MonarchFooter />

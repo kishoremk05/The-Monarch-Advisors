@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MonarchApproach } from "@/components/monarch-approach";
+import { MonarchDiagnostics } from "@/components/monarch-diagnostics";
 import { MonarchFinalCta } from "@/components/monarch-final-cta";
 import { MonarchFooter } from "@/components/monarch-footer";
 import { MonarchHeader } from "@/components/monarch-header";
-import { MonarchServices } from "@/components/monarch-services";
+import { MonarchPractices } from "@/components/monarch-practices";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services & Practices — The Monarch Advisors" },
+      { title: "Consulting & Solutions — The Monarch Advisors" },
       {
         name: "description",
         content:
-          "Explore our business strategy, digital transformation, operations advisory, and technology consulting services.",
+          "Six core iGaming advisory practices, role-calibrated scoping, and commercial engagement tracks.",
       },
     ],
   }),
@@ -24,8 +24,8 @@ function ServicesPage() {
     <div className="min-h-screen bg-obsidian text-zinc-100">
       <MonarchHeader />
       <main>
-        <MonarchServices />
-        <MonarchApproach />
+        <MonarchPractices />
+        <MonarchDiagnostics />
         <MonarchFinalCta />
       </main>
       <MonarchFooter />
