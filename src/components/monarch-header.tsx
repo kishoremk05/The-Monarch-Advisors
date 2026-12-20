@@ -410,15 +410,21 @@ export function MonarchHeader() {
                 <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold">
                   Institutional Advisory
                 </p>
-                <div className="mt-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-gold/40 bg-charcoal font-serif text-sm font-semibold text-gold-light">
+                <Link
+                  className="group mt-3 flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-gold/50 hover:bg-white/[0.06]"
+                  onClick={closeAll}
+                  to="/authority"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-gold/40 bg-charcoal font-serif text-sm font-semibold text-gold-light group-hover:border-gold">
                     MA
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-zinc-100">The Monarch Advisors</p>
-                    <p className="text-[11px] text-zinc-400">Principal Advisory Practice</p>
+                    <p className="text-sm font-medium text-zinc-100 group-hover:text-gold-light">
+                      The Monarch Advisors
+                    </p>
+                    <p className="text-[11px] text-zinc-400">Principal Advisory Practice →</p>
                   </div>
-                </div>
+                </Link>
                 <p className="mt-4 text-xs leading-relaxed text-zinc-300">
                   Commission-free PAM decoupling, payment cascade engineering, and M&amp;A technical
                   due diligence under mutual NDA.
