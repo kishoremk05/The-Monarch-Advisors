@@ -11,6 +11,7 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { GlobalAdminOverlay } from "../admin/global-admin-overlay";
 import { ThemeProvider } from "../components/theme-provider";
 
 function NotFoundComponent() {
@@ -164,8 +165,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <GlobalAdminOverlay>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </GlobalAdminOverlay>
       </ThemeProvider>
     </QueryClientProvider>
   );
