@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Eye, EyeOff } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import monarchLogo from "@/assets/monarch-logo-horizontal.png";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
@@ -14,6 +15,7 @@ function AdminLoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -88,15 +90,26 @@ function AdminLoginPage() {
             >
               Password
             </label>
-            <input
-              className="w-full rounded border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-zinc-100 focus:border-gold focus:outline-none"
-              id="admin-password"
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              type="password"
-              value={password}
-            />
+            <div className="relative">
+              <input
+                className="w-full rounded border border-white/10 bg-obsidian py-2.5 pr-10 pl-3.5 text-sm text-zinc-100 focus:border-gold focus:outline-none"
+                id="admin-password"
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+                type={showPassword ? "text" : "password"}
+                value={password}
+              />
+              <button
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-zinc-500 transition-colors hover:text-gold"
+                onClick={() => setShowPassword((prev) => !prev)}
+                title={showPassword ? "Hide password" : "Show password"}
+                type="button"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
           <button
             className="btn-gold-gradient w-full cursor-pointer rounded px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-obsidian disabled:opacity-50"
