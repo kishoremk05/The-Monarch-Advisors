@@ -14,6 +14,7 @@ import {
   Moon,
   Network,
   Palette,
+  Pencil,
   Scale,
   Server,
   Shield,
@@ -25,9 +26,10 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import monarchLogo from "@/assets/monarch-logo-horizontal.png";
+import { useCmsEdit } from "@/admin/cms-edit-context";
 import { monarchBrand } from "@/components/monarch-igaming-data";
 import { useTheme } from "@/components/theme-provider";
-import { useSiteSettings } from "@/hooks/use-cms";
+import { usePageSectionContent, useSiteSettings } from "@/hooks/use-cms";
 
 const coreMandates = [
   {
@@ -149,7 +151,14 @@ const topNavLinks = [
   { label: "Authority", to: "/authority" },
   { label: "Intelligence Map", to: "/intelligence-map" },
   { label: "Research", to: "/research" },
-] as const;
+];
+
+const navbarDefaults = {
+  solutionsLabel: "Strategic Solutions",
+  ctaLabel: "Secure Line",
+  ctaTo: "/contact",
+  navLinks: topNavLinks,
+};
 
 export function MonarchHeader() {
   const [megaOpen, setMegaOpen] = useState(false);
@@ -158,6 +167,10 @@ export function MonarchHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const { theme, toggleTheme } = useTheme();
   const { data: settings } = useSiteSettings();
+  const { data: navCopy } = usePageSectionContent("/", "navbar", navbarDefaults);
+  const { isEditMode, openEditor } = useCmsEdit();
+  const activeNavLinks =
+    Array.isArray(navCopy.navLinks) && navCopy.navLinks.length > 0 ? navCopy.navLinks : topNavLinks;
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -216,7 +229,7 @@ export function MonarchHeader() {
             onMouseEnter={() => setMegaOpen(true)}
             type="button"
           >
-            <span>Strategic Solutions</span>
+            <span>{navCopy.solutionsLabel}</span>
             <ChevronDown
               aria-hidden="true"
               className={`transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`}
@@ -224,11 +237,11 @@ export function MonarchHeader() {
             />
           </button>
 
-          {topNavLinks.map((item) => (
+          {activeNavLinks.map((item) => (
             <Link
               activeProps={{ className: "text-gold-light font-medium" }}
               className="transition-colors hover:text-gold-light"
-              key={item.to}
+              key={item.to + item.label}
               onClick={closeAll}
               to={item.to}
             >
@@ -239,12 +252,31 @@ export function MonarchHeader() {
 
         {/* Right Controls */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {isEditMode && (
+            <button
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gold bg-obsidian/95 px-3 py-1.5 text-[11px] font-medium text-gold-light shadow-lg transition-transform hover:scale-105 hover:bg-gold hover:text-obsidian"
+              onClick={() =>
+                openEditor({
+                  kind: "section",
+                  route: "/",
+                  sectionKey: "navbar",
+                  title: "Navbar & Links",
+                  defaultContent: navbarDefaults,
+                })
+              }
+              title="Edit Navbar"
+              type="button"
+            >
+              <Pencil size={12} />
+              <span className="hidden sm:inline">Edit Navbar</span>
+            </button>
+          )}
           <Link
             className="inline-flex items-center gap-1.5 rounded border border-gold/60 bg-charcoal px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-gold-light transition-all hover:border-gold hover:bg-gold/10 sm:gap-2 sm:px-4 sm:py-2 sm:text-xs sm:tracking-widest"
             onClick={closeAll}
-            to="/contact"
+            to={navCopy.ctaTo || "/contact"}
           >
-            <span>Secure Line</span>
+            <span>{navCopy.ctaLabel}</span>
             <span aria-hidden="true">→</span>
           </Link>
           <button
