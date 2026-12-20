@@ -127,3 +127,9 @@ create policy "Admin full access inquiries"
 drop policy if exists "Admin full access newsletter_subscribers" on public.newsletter_subscribers;
 create policy "Admin full access newsletter_subscribers"
   on public.newsletter_subscribers for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+
+-- Explicit Schema & Table Grants (required by PostgREST alongside RLS)
+grant usage on schema public to anon, authenticated;
+grant select on public.site_settings, public.page_sections, public.research_posts, public.media_library to anon;
+grant insert on public.inquiries, public.newsletter_subscribers to anon;
+grant all on public.site_settings, public.page_sections, public.research_posts, public.media_library, public.inquiries, public.newsletter_subscribers to authenticated;

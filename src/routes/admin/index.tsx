@@ -197,9 +197,8 @@ function AdminDashboardPage() {
         category: newPostCategory,
         region: newPostRegion,
         summary: newPostSummary.trim(),
-        cover_image_url: newPostCover.trim(),
+        cover_url: newPostCover.trim(),
         read_time: "5 min read",
-        author: "Monarch Research",
         is_published: true,
       },
     ]);
