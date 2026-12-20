@@ -468,11 +468,86 @@ function AuthorityPage() {
     "hero",
     heroDefaults,
   );
+  const { data: entityCopy, isVisible: entityVisible } = usePageSectionContent(
+    "/authority",
+    "entity_summary",
+    {
+      eyebrow: "EXECUTIVE PROFILE & INSTITUTIONAL ENTITY",
+      headline: "Executive Background, Advisory Practice & Applied AI Research",
+      paragraph1:
+        "The Monarch Advisors operates as an independent, partner-led advisory bridging the gap between boardroom capital allocation and underlying iGaming software architecture. Rather than delegating strategy to junior analysts, every mandate is led directly by former C-suite operators with live experience running multi-million Euro sportsbooks, casinos, and localized cashier operations.",
+    },
+  );
+  const { data: careerCopy, isVisible: careerVisible } = usePageSectionContent(
+    "/authority",
+    "career_ledger",
+    {
+      eyebrow: "VERIFIED CAREER HISTORY · 2012 – PRESENT",
+      headline: "Executive Experience & Operational Track Record",
+      subtitle:
+        "Documented leadership mandates spanning operator P&L command, cashier engineering, and private equity due diligence.",
+    },
+  );
+  const { data: archCopy, isVisible: archVisible } = usePageSectionContent(
+    "/authority",
+    "competency_architecture",
+    {
+      eyebrow: "MULTIDISCIPLINARY SYSTEMS MODEL",
+      headline: "Operating Intersection: Marketing, Product, Data, AI & Strategy",
+      description:
+        "Modern iGaming economics fail when marketing, cashier infrastructure, and compliance operate in silos. Our synthesis architecture couples every functional layer directly to net enterprise value.",
+    },
+  );
+  const { data: researchCopy, isVisible: researchVisible } = usePageSectionContent(
+    "/authority",
+    "selected_research",
+    {
+      eyebrow: "ORIGINAL ANALYSIS · LINKED TO PUBLICATION CORPUS",
+      headline: "Selected Research & Publications",
+    },
+  );
+  const { data: credCopy, isVisible: credVisible } = usePageSectionContent(
+    "/authority",
+    "credentials",
+    {
+      eyebrow: "VERIFIED CREDENTIALS & CONTINUING EDUCATION",
+      headline: "Professional Credentials & Accreditations",
+      description:
+        "Institutional domain capabilities spanning executive governance, applied AI telemetry, and multi-jurisdiction compliance.",
+    },
+  );
+  const { data: govCopy, isVisible: govVisible } = usePageSectionContent(
+    "/authority",
+    "governance",
+    {
+      eyebrow: "EDITORIAL GOVERNANCE & DISCLOSURES",
+      headline: "Ownership Transparency, Methodology & Conflict-of-Interest Policy",
+    },
+  );
+  const { data: faqCopy, isVisible: faqVisible } = usePageSectionContent("/authority", "faq", {
+    eyebrow: "REFERENCE QUESTIONS",
+    headline: "Frequently Asked Questions",
+    items: authorityFaqs,
+  });
+  const { data: bottomCtaCopy, isVisible: bottomCtaVisible } = usePageSectionContent(
+    "/authority",
+    "bottom_cta",
+    {
+      eyebrow: "CONFIDENTIAL EXECUTIVE ADVISORY",
+      headline: "Advisory Inquiries & Technology Due Diligence",
+      description:
+        "Initiate a confidential boardroom briefing under bilateral NDA to audit PAM royalties, optimize cashier authorization, or prepare for institutional exit.",
+      ctaLabel: "Request Consultation",
+      email: "advisory@monarchadvisors.com",
+    },
+  );
   const [expandedEarlyRoles, setExpandedEarlyRoles] = useState(false);
   const [faqQuery, setFaqQuery] = useState("");
   const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
 
-  const filteredFaqs = authorityFaqs.filter(
+  const activeFaqs =
+    Array.isArray(faqCopy.items) && faqCopy.items.length > 0 ? faqCopy.items : authorityFaqs;
+  const filteredFaqs = activeFaqs.filter(
     (item) =>
       item.q.toLowerCase().includes(faqQuery.toLowerCase()) ||
       item.a.toLowerCase().includes(faqQuery.toLowerCase()),
@@ -651,813 +726,902 @@ function AuthorityPage() {
       </EditableSection>
 
       {/* SECTION 2: Executive Entity Summary */}
-      <section
-        className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20"
-        id="executive-entity-summary"
+      <EditableSection
+        defaultContent={{
+          eyebrow: "EXECUTIVE PROFILE & INSTITUTIONAL ENTITY",
+          headline: "Executive Background, Advisory Practice & Applied AI Research",
+          paragraph1: entityCopy.paragraph1,
+        }}
+        isVisible={entityVisible}
+        route="/authority"
+        sectionKey="entity_summary"
+        title="Executive Entity Summary"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              EXECUTIVE PROFILE &amp; INSTITUTIONAL ENTITY
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-medium text-zinc-100">
-              Executive Background, Advisory Practice &amp; Applied AI Research
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              The Monarch Advisors operates as an independent, partner-led advisory bridging the gap
-              between boardroom capital allocation and underlying iGaming software architecture.
-              Rather than delegating strategy to junior analysts, every mandate is led directly by
-              former C-suite operators with live experience running multi-million Euro sportsbooks,
-              casinos, and localized cashier operations.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Our proprietary methodologies—including the{" "}
-              <Link className="text-gold-light underline underline-offset-4" to="/sto-framework">
-                STO Exit Framework
-              </Link>{" "}
-              and{" "}
-              <Link
-                className="text-gold-light underline underline-offset-4"
-                to="/advisory/pam-decoupling"
-              >
-                Strangler-Fig PAM Decoupling
-              </Link>
-              —are built to reclaim 10%–50% value leakage and position operators for 10x–12x
-              institutional valuations.
-            </p>
-          </div>
-
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-[#111114] lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#0d0d11] px-5 py-3.5 font-mono text-[11px]">
-              <span className="font-bold uppercase tracking-[0.16em] text-zinc-200">
-                CANONICAL ENTITY RECORD
-              </span>
-              <span className="text-zinc-500">Organization · Advisory</span>
-            </div>
-            <div className="divide-y divide-white/10">
-              {entityRecord.map((row) => (
-                <div
-                  className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:justify-between sm:gap-4"
-                  key={row.label}
+        <section
+          className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20"
+          id="executive-entity-summary"
+        >
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                {entityCopy.eyebrow}
+              </p>
+              <h2 className="mt-3 font-serif text-3xl font-medium text-zinc-100">
+                {entityCopy.headline}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                {entityCopy.paragraph1}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Our proprietary methodologies—including the{" "}
+                <Link className="text-gold-light underline underline-offset-4" to="/sto-framework">
+                  STO Exit Framework
+                </Link>{" "}
+                and{" "}
+                <Link
+                  className="text-gold-light underline underline-offset-4"
+                  to="/advisory/pam-decoupling"
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                    {row.label}
-                  </span>
-                  {row.to ? (
-                    <Link
-                      className="text-xs font-medium text-gold-light hover:underline sm:text-right"
-                      to={row.to}
-                    >
-                      {row.value} →
-                    </Link>
-                  ) : (
-                    <span className="text-xs font-medium text-zinc-200 sm:text-right">
-                      {row.value}
+                  Strangler-Fig PAM Decoupling
+                </Link>
+                —are built to reclaim 10%–50% value leakage and position operators for 10x–12x
+                institutional valuations.
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#111114] lg:col-span-5">
+              <div className="flex items-center justify-between border-b border-white/10 bg-[#0d0d11] px-5 py-3.5 font-mono text-[11px]">
+                <span className="font-bold uppercase tracking-[0.16em] text-zinc-200">
+                  CANONICAL ENTITY RECORD
+                </span>
+                <span className="text-zinc-500">Organization · Advisory</span>
+              </div>
+              <div className="divide-y divide-white/10">
+                {entityRecord.map((row) => (
+                  <div
+                    className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:justify-between sm:gap-4"
+                    key={row.label}
+                  >
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                      {row.label}
                     </span>
-                  )}
+                    {row.to ? (
+                      <Link
+                        className="text-xs font-medium text-gold-light hover:underline sm:text-right"
+                        to={row.to}
+                      >
+                        {row.value} →
+                      </Link>
+                    ) : (
+                      <span className="text-xs font-medium text-zinc-200 sm:text-right">
+                        {row.value}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </EditableSection>
+
+      {/* SECTION 3: Career Ledger & Representative Outcomes */}
+      <EditableSection
+        defaultContent={{
+          eyebrow: careerCopy.eyebrow,
+          headline: careerCopy.headline,
+          subtitle: careerCopy.subtitle,
+        }}
+        isVisible={careerVisible}
+        route="/authority"
+        sectionKey="career_ledger"
+        title="Career Ledger & Outcomes"
+      >
+        <section
+          className="border-b border-border-subtle/70 bg-obsidian py-16 lg:py-20"
+          id="career-ledger"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                  {careerCopy.eyebrow}
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
+                  {careerCopy.headline}
+                </h2>
+                <p className="mt-2 text-sm text-zinc-400">{careerCopy.subtitle}</p>
+              </div>
+              <button
+                className="w-fit rounded-lg border border-gold/40 bg-charcoal px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-gold-light transition-colors hover:border-gold"
+                onClick={() => setExpandedEarlyRoles((prev) => !prev)}
+                type="button"
+              >
+                {expandedEarlyRoles ? "COLLAPSE EARLY ROLES" : "VIEW FULL EXPERIENCE"}
+              </button>
+            </div>
+
+            <div className="divide-y divide-white/10">
+              {careerLedger.map((item, index) => {
+                const isEarly = index >= 2;
+                const showDetails = !isEarly || expandedEarlyRoles;
+                return (
+                  <div
+                    className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-8"
+                    key={item.period}
+                  >
+                    <div className="lg:col-span-4">
+                      <p className="font-mono text-xs font-bold tracking-wider text-gold">
+                        {item.period}
+                      </p>
+                      <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
+                        {item.role}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-zinc-300">{item.entity}</p>
+                      <p className="mt-0.5 text-xs text-zinc-500">{item.location}</p>
+                      <p className="mt-3 inline-block rounded border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[10px] text-zinc-300">
+                        {item.scope}
+                      </p>
+                    </div>
+
+                    <div className="lg:col-span-8">
+                      <p className="text-sm leading-relaxed text-zinc-300">{item.summary}</p>
+                      {showDetails && (
+                        <div className="mt-5 grid grid-cols-1 gap-6 border-t border-white/10 pt-5 md:grid-cols-2">
+                          <div>
+                            <h4 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+                              PRIMARY RESPONSIBILITIES
+                            </h4>
+                            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-400">
+                              {item.responsibilities.map((r) => (
+                                <li className="flex gap-2" key={r}>
+                                  <span className="text-gold">•</span>
+                                  <span>{r}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <h4 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light">
+                              DOCUMENTED ACHIEVEMENTS
+                            </h4>
+                            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-300">
+                              {item.achievements.map((a) => (
+                                <li className="flex gap-2" key={a}>
+                                  <span className="text-gold">✓</span>
+                                  <span>{a}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-4">
+              <button
+                className="rounded-lg border border-white/15 bg-[#111114] px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-zinc-300 transition-colors hover:border-gold/40 hover:text-gold-light"
+                onClick={() => setExpandedEarlyRoles((prev) => !prev)}
+                type="button"
+              >
+                {expandedEarlyRoles
+                  ? "HIDE DETAILED RESPONSIBILITIES FOR 2012–2017 ROLES"
+                  : "EXPAND DETAILED RESPONSIBILITIES FOR 2012–2017 ROLES"}
+              </button>
+            </div>
+
+            {/* Representative Advisory Outcomes */}
+            <div className="mt-16 border-t border-white/10 pt-12">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                    THE MONARCH ADVISORS ENGAGEMENTS · ATTRIBUTABLE SCOPE
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-zinc-100">
+                    Representative Advisory &amp; Technical Due Diligence Outcomes
+                  </h3>
+                </div>
+                <Link
+                  className="font-mono text-xs text-gold-light hover:underline"
+                  to="/methodology"
+                >
+                  ADVISORY METHODOLOGY →
+                </Link>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                {advisoryOutcomes.map((o) => (
+                  <Link
+                    className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#111114] p-6 transition-colors hover:border-gold/40"
+                    key={o.title}
+                    to={o.to}
+                  >
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                        {o.tag}
+                      </p>
+                      <p className="mt-3 font-serif text-xl font-medium text-gold-light">
+                        {o.metric}
+                      </p>
+                      <h4 className="mt-2 text-sm font-semibold text-zinc-100 group-hover:text-gold-light">
+                        {o.title}
+                      </h4>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{o.desc}</p>
+                    </div>
+                    <span className="mt-4 font-mono text-[11px] text-gold">Inspect Mandate →</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </EditableSection>
+
+      {/* SECTION 4: Competency Architecture & Systems Blueprints */}
+      <EditableSection
+        defaultContent={{
+          eyebrow: archCopy.eyebrow,
+          headline: archCopy.headline,
+          description: archCopy.description,
+        }}
+        isVisible={archVisible}
+        route="/authority"
+        sectionKey="competency_architecture"
+        title="Competency Architecture"
+      >
+        <section
+          className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20"
+          id="competency-architecture"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                {archCopy.eyebrow}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
+                {archCopy.headline}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">{archCopy.description}</p>
+            </div>
+
+            <div className="mt-10 overflow-hidden rounded-xl border border-white/10 bg-[#111114]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0d0d11] px-6 py-4">
+                <div>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                    OPERATING MODEL SYNTHESIS
+                  </p>
+                  <p className="text-sm font-medium text-zinc-200">
+                    Cross-Disciplinary Operating Architecture
+                  </p>
+                </div>
+                <Link
+                  className="rounded border border-gold/40 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-gold-light hover:bg-gold/10"
+                  to="/intelligence-map"
+                >
+                  ARCHITECTURE DIAGRAM
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 divide-y divide-white/10 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+                {/* Left SVG Hub-and-Spoke Diagram */}
+                <div className="flex flex-col justify-between p-6 lg:col-span-7">
+                  <svg
+                    aria-label="Operating Model Synthesis Diagram"
+                    className="mx-auto h-auto w-full max-w-[580px]"
+                    viewBox="0 0 640 420"
+                  >
+                    <defs>
+                      <radialGradient id="monarchCoreGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="320" cy="210" fill="url(#monarchCoreGlow)" r="150" />
+                    {[
+                      [120, 80],
+                      [520, 80],
+                      [80, 210],
+                      [560, 210],
+                      [120, 340],
+                      [520, 340],
+                    ].map(([x, y], i) => (
+                      <g key={i}>
+                        <line
+                          stroke="rgba(212,175,55,0.35)"
+                          strokeDasharray="4 4"
+                          strokeWidth="1.5"
+                          x1="320"
+                          x2={x}
+                          y1="210"
+                          y2={y}
+                        />
+                        <rect
+                          fill="#09090B"
+                          height="48"
+                          rx="8"
+                          stroke="rgba(212,175,55,0.45)"
+                          width="136"
+                          x={x - 68}
+                          y={y - 24}
+                        />
+                        <text
+                          fill="#E2C275"
+                          fontFamily="monospace"
+                          fontSize="10"
+                          fontWeight="bold"
+                          textAnchor="middle"
+                          x={x}
+                          y={y - 4}
+                        >
+                          NODE 0{i + 1}
+                        </text>
+                        <text
+                          fill="#F4F4F5"
+                          fontFamily="sans-serif"
+                          fontSize="11"
+                          textAnchor="middle"
+                          x={x}
+                          y={y + 13}
+                        >
+                          {architectureNodes[i].title}
+                        </text>
+                      </g>
+                    ))}
+                    <circle
+                      cx="320"
+                      cy="210"
+                      fill="#121216"
+                      r="72"
+                      stroke="#D4AF37"
+                      strokeWidth="2"
+                    />
+                    <text
+                      fill="#D4AF37"
+                      fontFamily="monospace"
+                      fontSize="10"
+                      fontWeight="bold"
+                      textAnchor="middle"
+                      x="320"
+                      y="196"
+                    >
+                      SYNTHESIS CORE
+                    </text>
+                    <text
+                      fill="#FFFFFF"
+                      fontFamily="serif"
+                      fontSize="13"
+                      fontWeight="600"
+                      textAnchor="middle"
+                      x="320"
+                      y="215"
+                    >
+                      P&amp;L &amp; Enterprise
+                    </text>
+                    <text
+                      fill="#E2C275"
+                      fontFamily="serif"
+                      fontSize="13"
+                      fontWeight="600"
+                      textAnchor="middle"
+                      x="320"
+                      y="233"
+                    >
+                      Value Creation
+                    </text>
+                  </svg>
+                  <p className="mt-4 border-t border-white/10 pt-3 text-xs text-zinc-400">
+                    <strong className="text-zinc-200">Structural Note:</strong> All six nodes feed
+                    directly into EBITDA retention and sovereign IP valuation multiples.
+                  </p>
+                </div>
+
+                {/* Right Numbered List */}
+                <div className="divide-y divide-white/10 lg:col-span-5">
+                  {architectureNodes.map((n) => (
+                    <div className="p-5" key={n.num}>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-semibold text-zinc-100">
+                          <span className="mr-2 font-mono text-xs text-gold">{n.num}</span>
+                          {n.title}
+                        </h3>
+                        <Link
+                          className="font-mono text-[11px] text-gold-light hover:underline"
+                          to={n.to}
+                        >
+                          {n.linkLabel} →
+                        </Link>
+                      </div>
+                      <p className="mt-1 text-xs font-medium text-zinc-300">{n.subtitle}</p>
+                      <p className="mt-0.5 font-mono text-[10px] text-zinc-500">{n.tags}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0d0d11] px-6 py-3 font-mono text-[10px] text-zinc-500">
+                <span>Model: Conceptual Systems Map · Qualitative Functional Coupling</span>
+                <span>Attribution: The Monarch Advisors Architecture Group</span>
+              </div>
+            </div>
+
+            {/* Published Systems Blueprints */}
+            <div className="mt-14">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                PUBLISHED SYSTEMS BLUEPRINTS
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-medium text-zinc-100">
+                Deconstructing Monoliths into Sovereign Systems
+              </h3>
+
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                {systemsPillars.map((p) => (
+                  <Link
+                    className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#111114] p-6 transition-colors hover:border-gold/40"
+                    key={p.eyebrow}
+                    to={p.to}
+                  >
+                    <div>
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
+                        {p.eyebrow}
+                      </p>
+                      <h4 className="mt-2 font-serif text-lg font-medium text-zinc-100 group-hover:text-gold-light">
+                        {p.title}
+                      </h4>
+                      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{p.p1}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{p.p2}</p>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                      {p.tags.map((t) => (
+                        <span
+                          className="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[10px] text-gold-light"
+                          key={t}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </EditableSection>
+
+      {/* SECTION 5: Selected Research & Publications */}
+      <EditableSection
+        defaultContent={{
+          eyebrow: researchCopy.eyebrow,
+          headline: researchCopy.headline,
+        }}
+        isVisible={researchVisible}
+        route="/authority"
+        sectionKey="selected_research"
+        title="Selected Research & Publications"
+      >
+        <section
+          className="border-b border-border-subtle/70 bg-obsidian py-16 lg:py-20"
+          id="selected-research"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                  {researchCopy.eyebrow}
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
+                  {researchCopy.headline}
+                </h2>
+              </div>
+              <Link className="font-mono text-xs text-gold-light hover:underline" to="/research">
+                Complete Research Library (13+ Briefs) →
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+              {/* Left 7 Cols: Featured + Stacked */}
+              <div className="space-y-6 lg:col-span-7">
+                <div className="rounded-xl border border-gold/35 bg-[#111114] p-7">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
+                    {featuredBrief.eyebrow}
+                  </p>
+                  <h3 className="mt-3 font-serif text-2xl font-medium text-zinc-100">
+                    {featuredBrief.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                    {featuredBrief.summary}
+                  </p>
+                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
+                    <span className="font-mono text-zinc-400">{featuredBrief.meta}</span>
+                    <Link
+                      className="font-semibold text-gold-light hover:underline"
+                      to={featuredBrief.to}
+                    >
+                      Read Publication →
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {stackedBriefs.map((b) => (
+                    <div
+                      className="rounded-xl border border-white/10 bg-[#111114] p-6 transition-colors hover:border-gold/30"
+                      key={b.title}
+                    >
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                        {b.eyebrow}
+                      </p>
+                      <h3 className="mt-2 font-serif text-lg font-medium text-zinc-100">
+                        {b.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-400">{b.summary}</p>
+                      <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+                        <span className="font-mono text-zinc-500">{b.meta}</span>
+                        <Link className="text-gold-light hover:underline" to={b.to}>
+                          Read →
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right 5 Cols: 13 Reference Pillars */}
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#111114] lg:col-span-5">
+                <div className="border-b border-white/10 bg-[#0d0d11] px-5 py-4">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                    CORE TECHNICAL FRAMEWORKS &amp; REGULATORY DOSSIERS
+                  </p>
+                </div>
+                <div className="divide-y divide-white/10">
+                  {referencePillars.map((item) => (
+                    <Link
+                      className="group flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-white/[0.03]"
+                      key={item.title}
+                      to={item.to}
+                    >
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                          {item.eyebrow}
+                        </p>
+                        <h4 className="mt-0.5 text-sm font-medium text-zinc-200 group-hover:text-gold-light">
+                          {item.title}
+                        </h4>
+                      </div>
+                      <span className="font-mono text-xs text-gold">→</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </EditableSection>
+
+      {/* SECTION 6: Professional Credentials & Accreditations */}
+      <EditableSection
+        defaultContent={{
+          eyebrow: credCopy.eyebrow,
+          headline: credCopy.headline,
+          description: credCopy.description,
+        }}
+        isVisible={credVisible}
+        route="/authority"
+        sectionKey="credentials"
+        title="Credentials & Accreditations"
+      >
+        <section
+          className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20"
+          id="certifications"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                {credCopy.eyebrow}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
+                {credCopy.headline}
+              </h2>
+              <p className="mt-2 text-sm text-zinc-400">{credCopy.description}</p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+              {credentialGroups.map((group) => (
+                <div
+                  className="overflow-hidden rounded-xl border border-white/10 bg-[#111114]"
+                  key={group.title}
+                >
+                  <div className="border-b border-white/10 bg-[#0d0d11] p-6">
+                    <h3 className="font-serif text-xl font-medium text-zinc-100">{group.title}</h3>
+                    <p className="mt-1 text-xs text-zinc-400">{group.desc}</p>
+                  </div>
+                  <div className="divide-y divide-white/10">
+                    {group.items.map((item) => (
+                      <div
+                        className="flex items-center justify-between gap-4 px-6 py-4"
+                        key={item.name}
+                      >
+                        <div>
+                          <p className="text-sm font-medium text-zinc-200">{item.name}</p>
+                          <p className="mt-0.5 font-mono text-[11px] text-zinc-500">{item.meta}</p>
+                        </div>
+                        <Link
+                          className="inline-flex shrink-0 items-center gap-1 rounded border border-gold/30 px-2.5 py-1 font-mono text-[10px] text-gold-light hover:bg-gold/10"
+                          to={item.to}
+                        >
+                          <span>VERIFY</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* SECTION 3: Career Ledger & Representative Outcomes */}
-      <section
-        className="border-b border-border-subtle/70 bg-obsidian py-16 lg:py-20"
-        id="career-ledger"
+            <div className="mt-8 flex flex-col justify-between gap-6 rounded-xl border border-gold/30 bg-[#111114] p-7 sm:flex-row sm:items-center">
+              <div className="max-w-3xl">
+                <h3 className="font-serif text-lg font-medium text-zinc-100">
+                  Institutional Education &amp; Credential Verification Standard
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                  All advisory claims, statutory citations, and quantitative benchmarks published by
+                  The Monarch Advisors follow strict primary-source verification and bilateral NDA
+                  audit standards.
+                </p>
+              </div>
+              <Link
+                className="shrink-0 rounded-lg border border-gold/50 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-gold-light hover:bg-gold/10"
+                to="/methodology"
+              >
+                VERIFY METHODOLOGY
+              </Link>
+            </div>
+          </div>
+        </section>
+      </EditableSection>
+
+      {/* SECTION 7: Governance & Disclosures */}
+      <EditableSection
+        defaultContent={{
+          eyebrow: govCopy.eyebrow,
+          headline: govCopy.headline,
+        }}
+        isVisible={govVisible}
+        route="/authority"
+        sectionKey="governance"
+        title="Governance & Disclosures"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
-            <div>
+        <section
+          className="border-b border-border-subtle/70 bg-obsidian py-16 lg:py-20"
+          id="governance-disclosures"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                  {govCopy.eyebrow}
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
+                  {govCopy.headline}
+                </h2>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+                <Link className="hover:text-gold-light" to="/methodology">
+                  Methodology
+                </Link>
+                <span>/</span>
+                <Link className="hover:text-gold-light" to="/about">
+                  About
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="rounded-xl border border-white/10 bg-[#111114] p-6">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
+                  01 · OWNERSHIP &amp; ATTRIBUTION
+                </p>
+                <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
+                  Independent Partner-Owned Practice
+                </h3>
+                <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+                  The Monarch Advisors is wholly independent with no outside software vendor
+                  ownership, ensuring every architecture recommendation serves operator equity.
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#111114] p-6">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
+                  02 · CONFLICT OF INTEREST
+                </p>
+                <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
+                  0.00% Vendor Kickbacks or Reseller Fees
+                </h3>
+                <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+                  We accept zero commissions, referral cuts, or affiliate rebates from PAM
+                  providers, PSPs, or aggregators.
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#111114] p-6">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
+                  03 · CORRECTIONS &amp; PRIMARY SOURCES
+                </p>
+                <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
+                  Auditable Updates &amp; Public Corrections
+                </h3>
+                <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+                  Regulatory dossiers cite primary legislation and statutory notices directly.
+                  Report corrections via{" "}
+                  <a
+                    className="text-gold-light underline"
+                    href="mailto:advisory@monarchadvisors.com"
+                  >
+                    advisory@monarchadvisors.com
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </EditableSection>
+
+      {/* SECTION 8: Interactive FAQ Console */}
+      <EditableSection
+        defaultContent={{
+          eyebrow: faqCopy.eyebrow,
+          headline: faqCopy.headline,
+          items: authorityFaqs,
+        }}
+        isVisible={faqVisible}
+        route="/authority"
+        sectionKey="faq"
+        title="Authority FAQ Console"
+      >
+        <section className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20" id="faq">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-                VERIFIED CAREER HISTORY · 2012 – PRESENT
+                {faqCopy.eyebrow}
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-                Executive Experience &amp; Operational Track Record
+                {faqCopy.headline}
               </h2>
-              <p className="mt-2 text-sm text-zinc-400">
-                Documented leadership mandates spanning operator P&amp;L command, cashier
-                engineering, and private equity due diligence.
-              </p>
             </div>
-            <button
-              className="w-fit rounded-lg border border-gold/40 bg-charcoal px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-gold-light transition-colors hover:border-gold"
-              onClick={() => setExpandedEarlyRoles((prev) => !prev)}
-              type="button"
-            >
-              {expandedEarlyRoles ? "COLLAPSE EARLY ROLES" : "VIEW FULL EXPERIENCE"}
-            </button>
-          </div>
 
-          <div className="divide-y divide-white/10">
-            {careerLedger.map((item, index) => {
-              const isEarly = index >= 2;
-              const showDetails = !isEarly || expandedEarlyRoles;
-              return (
-                <div
-                  className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-8"
-                  key={item.period}
+            <div className="mt-8 flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-[#111114] p-6 md:flex-row md:items-center">
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
+                  TECHNICAL Q&amp;A CONSOLE
+                </p>
+                <h3 className="mt-1 font-serif text-xl font-medium text-zinc-100">
+                  Query Resolution Matrix
+                </h3>
+                <p className="font-mono text-xs text-zinc-400">
+                  {filteredFaqs.length} verified dossiers in active index
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    className="w-full rounded-lg border border-white/10 bg-[#09090B] py-2 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-gold focus:outline-none sm:w-52"
+                    onChange={(e) => setFaqQuery(e.target.value)}
+                    placeholder="Filter questions..."
+                    type="text"
+                    value={faqQuery}
+                  />
+                </div>
+                <button
+                  className="rounded-lg border border-gold/40 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-gold-light hover:bg-gold/10"
+                  onClick={() => setOpenFaqs(authorityFaqs.map((_, i) => i))}
+                  type="button"
                 >
-                  <div className="lg:col-span-4">
-                    <p className="font-mono text-xs font-bold tracking-wider text-gold">
-                      {item.period}
-                    </p>
-                    <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
-                      {item.role}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-zinc-300">{item.entity}</p>
-                    <p className="mt-0.5 text-xs text-zinc-500">{item.location}</p>
-                    <p className="mt-3 inline-block rounded border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[10px] text-zinc-300">
-                      {item.scope}
-                    </p>
-                  </div>
+                  EXPAND ALL
+                </button>
+                <button
+                  className="rounded-lg border border-white/10 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-300 hover:border-white/25"
+                  onClick={() => {
+                    setFaqQuery("");
+                    setOpenFaqs([0]);
+                  }}
+                  type="button"
+                >
+                  RESET
+                </button>
+              </div>
+            </div>
 
-                  <div className="lg:col-span-8">
-                    <p className="text-sm leading-relaxed text-zinc-300">{item.summary}</p>
-                    {showDetails && (
-                      <div className="mt-5 grid grid-cols-1 gap-6 border-t border-white/10 pt-5 md:grid-cols-2">
-                        <div>
-                          <h4 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
-                            PRIMARY RESPONSIBILITIES
-                          </h4>
-                          <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-400">
-                            {item.responsibilities.map((r) => (
-                              <li className="flex gap-2" key={r}>
-                                <span className="text-gold">•</span>
-                                <span>{r}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light">
-                            DOCUMENTED ACHIEVEMENTS
-                          </h4>
-                          <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-300">
-                            {item.achievements.map((a) => (
-                              <li className="flex gap-2" key={a}>
-                                <span className="text-gold">✓</span>
-                                <span>{a}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+            <div className="mt-6 space-y-3">
+              {filteredFaqs.map((item, idx) => {
+                const isOpen = openFaqs.includes(idx);
+                return (
+                  <div
+                    className="overflow-hidden rounded-xl border border-white/10 bg-[#111114]"
+                    key={item.q}
+                  >
+                    <button
+                      className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-white/[0.02]"
+                      onClick={() => toggleFaq(idx)}
+                      type="button"
+                    >
+                      <div className="flex items-center gap-4">
+                        <span className="font-mono text-xs font-bold text-gold">0{idx + 1}</span>
+                        <h4 className="font-serif text-base font-medium text-zinc-100">{item.q}</h4>
+                      </div>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-gold transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-white/10 bg-[#0d0d11] px-6 py-4">
+                        <span className="inline-block rounded border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gold-light">
+                          VERIFIED RESOLUTION
+                        </span>
+                        <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">{item.a}</p>
                       </div>
                     )}
                   </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-4">
-            <button
-              className="rounded-lg border border-white/15 bg-[#111114] px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-zinc-300 transition-colors hover:border-gold/40 hover:text-gold-light"
-              onClick={() => setExpandedEarlyRoles((prev) => !prev)}
-              type="button"
-            >
-              {expandedEarlyRoles
-                ? "HIDE DETAILED RESPONSIBILITIES FOR 2012–2017 ROLES"
-                : "EXPAND DETAILED RESPONSIBILITIES FOR 2012–2017 ROLES"}
-            </button>
-          </div>
-
-          {/* Representative Advisory Outcomes */}
-          <div className="mt-16 border-t border-white/10 pt-12">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-                  THE MONARCH ADVISORS ENGAGEMENTS · ATTRIBUTABLE SCOPE
-                </p>
-                <h3 className="mt-2 font-serif text-2xl font-medium text-zinc-100">
-                  Representative Advisory &amp; Technical Due Diligence Outcomes
-                </h3>
-              </div>
-              <Link className="font-mono text-xs text-gold-light hover:underline" to="/methodology">
-                ADVISORY METHODOLOGY →
-              </Link>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {advisoryOutcomes.map((o) => (
-                <Link
-                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#111114] p-6 transition-colors hover:border-gold/40"
-                  key={o.title}
-                  to={o.to}
-                >
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                      {o.tag}
-                    </p>
-                    <p className="mt-3 font-serif text-xl font-medium text-gold-light">
-                      {o.metric}
-                    </p>
-                    <h4 className="mt-2 text-sm font-semibold text-zinc-100 group-hover:text-gold-light">
-                      {o.title}
-                    </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">{o.desc}</p>
-                  </div>
-                  <span className="mt-4 font-mono text-[11px] text-gold">Inspect Mandate →</span>
-                </Link>
-              ))}
+                );
+              })}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: Competency Architecture & Systems Blueprints */}
-      <section
-        className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20"
-        id="competency-architecture"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              MULTIDISCIPLINARY SYSTEMS MODEL
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-              Operating Intersection: Marketing, Product, Data, AI &amp; Strategy
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              Modern iGaming economics fail when marketing, cashier infrastructure, and compliance
-              operate in silos. Our synthesis architecture couples every functional layer directly
-              to net enterprise value.
-            </p>
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-xl border border-white/10 bg-[#111114]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0d0d11] px-6 py-4">
-              <div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
-                  OPERATING MODEL SYNTHESIS
-                </p>
-                <p className="text-sm font-medium text-zinc-200">
-                  Cross-Disciplinary Operating Architecture
-                </p>
-              </div>
-              <Link
-                className="rounded border border-gold/40 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-gold-light hover:bg-gold/10"
-                to="/intelligence-map"
-              >
-                ARCHITECTURE DIAGRAM
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 divide-y divide-white/10 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              {/* Left SVG Hub-and-Spoke Diagram */}
-              <div className="flex flex-col justify-between p-6 lg:col-span-7">
-                <svg
-                  aria-label="Operating Model Synthesis Diagram"
-                  className="mx-auto h-auto w-full max-w-[580px]"
-                  viewBox="0 0 640 420"
-                >
-                  <defs>
-                    <radialGradient id="monarchCoreGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.28" />
-                      <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="320" cy="210" fill="url(#monarchCoreGlow)" r="150" />
-                  {[
-                    [120, 80],
-                    [520, 80],
-                    [80, 210],
-                    [560, 210],
-                    [120, 340],
-                    [520, 340],
-                  ].map(([x, y], i) => (
-                    <g key={i}>
-                      <line
-                        stroke="rgba(212,175,55,0.35)"
-                        strokeDasharray="4 4"
-                        strokeWidth="1.5"
-                        x1="320"
-                        x2={x}
-                        y1="210"
-                        y2={y}
-                      />
-                      <rect
-                        fill="#09090B"
-                        height="48"
-                        rx="8"
-                        stroke="rgba(212,175,55,0.45)"
-                        width="136"
-                        x={x - 68}
-                        y={y - 24}
-                      />
-                      <text
-                        fill="#E2C275"
-                        fontFamily="monospace"
-                        fontSize="10"
-                        fontWeight="bold"
-                        textAnchor="middle"
-                        x={x}
-                        y={y - 4}
-                      >
-                        NODE 0{i + 1}
-                      </text>
-                      <text
-                        fill="#F4F4F5"
-                        fontFamily="sans-serif"
-                        fontSize="11"
-                        textAnchor="middle"
-                        x={x}
-                        y={y + 13}
-                      >
-                        {architectureNodes[i].title}
-                      </text>
-                    </g>
-                  ))}
-                  <circle
-                    cx="320"
-                    cy="210"
-                    fill="#121216"
-                    r="72"
-                    stroke="#D4AF37"
-                    strokeWidth="2"
-                  />
-                  <text
-                    fill="#D4AF37"
-                    fontFamily="monospace"
-                    fontSize="10"
-                    fontWeight="bold"
-                    textAnchor="middle"
-                    x="320"
-                    y="196"
-                  >
-                    SYNTHESIS CORE
-                  </text>
-                  <text
-                    fill="#FFFFFF"
-                    fontFamily="serif"
-                    fontSize="13"
-                    fontWeight="600"
-                    textAnchor="middle"
-                    x="320"
-                    y="215"
-                  >
-                    P&amp;L &amp; Enterprise
-                  </text>
-                  <text
-                    fill="#E2C275"
-                    fontFamily="serif"
-                    fontSize="13"
-                    fontWeight="600"
-                    textAnchor="middle"
-                    x="320"
-                    y="233"
-                  >
-                    Value Creation
-                  </text>
-                </svg>
-                <p className="mt-4 border-t border-white/10 pt-3 text-xs text-zinc-400">
-                  <strong className="text-zinc-200">Structural Note:</strong> All six nodes feed
-                  directly into EBITDA retention and sovereign IP valuation multiples.
-                </p>
-              </div>
-
-              {/* Right Numbered List */}
-              <div className="divide-y divide-white/10 lg:col-span-5">
-                {architectureNodes.map((n) => (
-                  <div className="p-5" key={n.num}>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-zinc-100">
-                        <span className="mr-2 font-mono text-xs text-gold">{n.num}</span>
-                        {n.title}
-                      </h3>
-                      <Link
-                        className="font-mono text-[11px] text-gold-light hover:underline"
-                        to={n.to}
-                      >
-                        {n.linkLabel} →
-                      </Link>
-                    </div>
-                    <p className="mt-1 text-xs font-medium text-zinc-300">{n.subtitle}</p>
-                    <p className="mt-0.5 font-mono text-[10px] text-zinc-500">{n.tags}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0d0d11] px-6 py-3 font-mono text-[10px] text-zinc-500">
-              <span>Model: Conceptual Systems Map · Qualitative Functional Coupling</span>
-              <span>Attribution: The Monarch Advisors Architecture Group</span>
-            </div>
-          </div>
-
-          {/* Published Systems Blueprints */}
-          <div className="mt-14">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              PUBLISHED SYSTEMS BLUEPRINTS
-            </p>
-            <h3 className="mt-2 font-serif text-2xl font-medium text-zinc-100">
-              Deconstructing Monoliths into Sovereign Systems
-            </h3>
-
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {systemsPillars.map((p) => (
-                <Link
-                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#111114] p-6 transition-colors hover:border-gold/40"
-                  key={p.eyebrow}
-                  to={p.to}
-                >
-                  <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
-                      {p.eyebrow}
-                    </p>
-                    <h4 className="mt-2 font-serif text-lg font-medium text-zinc-100 group-hover:text-gold-light">
-                      {p.title}
-                    </h4>
-                    <p className="mt-3 text-xs leading-relaxed text-zinc-400">{p.p1}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">{p.p2}</p>
-                  </div>
-                  <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                    {p.tags.map((t) => (
-                      <span
-                        className="rounded border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[10px] text-gold-light"
-                        key={t}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: Selected Research & Publications */}
-      <section
-        className="border-b border-border-subtle/70 bg-obsidian py-16 lg:py-20"
-        id="selected-research"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
-            <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-                ORIGINAL ANALYSIS · LINKED TO PUBLICATION CORPUS
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-                Selected Research &amp; Publications
-              </h2>
-            </div>
-            <Link className="font-mono text-xs text-gold-light hover:underline" to="/research">
-              Complete Research Library (13+ Briefs) →
-            </Link>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left 7 Cols: Featured + Stacked */}
-            <div className="space-y-6 lg:col-span-7">
-              <div className="rounded-xl border border-gold/35 bg-[#111114] p-7">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
-                  {featuredBrief.eyebrow}
-                </p>
-                <h3 className="mt-3 font-serif text-2xl font-medium text-zinc-100">
-                  {featuredBrief.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                  {featuredBrief.summary}
-                </p>
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
-                  <span className="font-mono text-zinc-400">{featuredBrief.meta}</span>
-                  <Link
-                    className="font-semibold text-gold-light hover:underline"
-                    to={featuredBrief.to}
-                  >
-                    Read Publication →
-                  </Link>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                {stackedBriefs.map((b) => (
-                  <div
-                    className="rounded-xl border border-white/10 bg-[#111114] p-6 transition-colors hover:border-gold/30"
-                    key={b.title}
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                      {b.eyebrow}
-                    </p>
-                    <h3 className="mt-2 font-serif text-lg font-medium text-zinc-100">{b.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">{b.summary}</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
-                      <span className="font-mono text-zinc-500">{b.meta}</span>
-                      <Link className="text-gold-light hover:underline" to={b.to}>
-                        Read →
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right 5 Cols: 13 Reference Pillars */}
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#111114] lg:col-span-5">
-              <div className="border-b border-white/10 bg-[#0d0d11] px-5 py-4">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
-                  CORE TECHNICAL FRAMEWORKS &amp; REGULATORY DOSSIERS
-                </p>
-              </div>
-              <div className="divide-y divide-white/10">
-                {referencePillars.map((item) => (
-                  <Link
-                    className="group flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-white/[0.03]"
-                    key={item.title}
-                    to={item.to}
-                  >
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
-                        {item.eyebrow}
-                      </p>
-                      <h4 className="mt-0.5 text-sm font-medium text-zinc-200 group-hover:text-gold-light">
-                        {item.title}
-                      </h4>
-                    </div>
-                    <span className="font-mono text-xs text-gold">→</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: Professional Credentials & Accreditations */}
-      <section
-        className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20"
-        id="certifications"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              VERIFIED CREDENTIALS &amp; CONTINUING EDUCATION
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-              Professional Credentials &amp; Accreditations
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              Institutional domain capabilities spanning executive governance, applied AI telemetry,
-              and multi-jurisdiction compliance.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-            {credentialGroups.map((group) => (
-              <div
-                className="overflow-hidden rounded-xl border border-white/10 bg-[#111114]"
-                key={group.title}
-              >
-                <div className="border-b border-white/10 bg-[#0d0d11] p-6">
-                  <h3 className="font-serif text-xl font-medium text-zinc-100">{group.title}</h3>
-                  <p className="mt-1 text-xs text-zinc-400">{group.desc}</p>
-                </div>
-                <div className="divide-y divide-white/10">
-                  {group.items.map((item) => (
-                    <div
-                      className="flex items-center justify-between gap-4 px-6 py-4"
-                      key={item.name}
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-zinc-200">{item.name}</p>
-                        <p className="mt-0.5 font-mono text-[11px] text-zinc-500">{item.meta}</p>
-                      </div>
-                      <Link
-                        className="inline-flex shrink-0 items-center gap-1 rounded border border-gold/30 px-2.5 py-1 font-mono text-[10px] text-gold-light hover:bg-gold/10"
-                        to={item.to}
-                      >
-                        <span>VERIFY</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-col justify-between gap-6 rounded-xl border border-gold/30 bg-[#111114] p-7 sm:flex-row sm:items-center">
-            <div className="max-w-3xl">
-              <h3 className="font-serif text-lg font-medium text-zinc-100">
-                Institutional Education &amp; Credential Verification Standard
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                All advisory claims, statutory citations, and quantitative benchmarks published by
-                The Monarch Advisors follow strict primary-source verification and bilateral NDA
-                audit standards.
-              </p>
-            </div>
-            <Link
-              className="shrink-0 rounded-lg border border-gold/50 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-gold-light hover:bg-gold/10"
-              to="/methodology"
-            >
-              VERIFY METHODOLOGY
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: Governance & Disclosures */}
-      <section
-        className="border-b border-border-subtle/70 bg-obsidian py-16 lg:py-20"
-        id="governance-disclosures"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
-            <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-                EDITORIAL GOVERNANCE &amp; DISCLOSURES
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-                Ownership Transparency, Methodology &amp; Conflict-of-Interest Policy
-              </h2>
-            </div>
-            <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-              <Link className="hover:text-gold-light" to="/methodology">
-                Methodology
-              </Link>
-              <span>/</span>
-              <Link className="hover:text-gold-light" to="/about">
-                About
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-[#111114] p-6">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
-                01 · OWNERSHIP &amp; ATTRIBUTION
-              </p>
-              <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
-                Independent Partner-Owned Practice
-              </h3>
-              <p className="mt-3 text-xs leading-relaxed text-zinc-400">
-                The Monarch Advisors is wholly independent with no outside software vendor
-                ownership, ensuring every architecture recommendation serves operator equity.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-[#111114] p-6">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
-                02 · CONFLICT OF INTEREST
-              </p>
-              <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
-                0.00% Vendor Kickbacks or Reseller Fees
-              </h3>
-              <p className="mt-3 text-xs leading-relaxed text-zinc-400">
-                We accept zero commissions, referral cuts, or affiliate rebates from PAM providers,
-                PSPs, or aggregators.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-[#111114] p-6">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
-                03 · CORRECTIONS &amp; PRIMARY SOURCES
-              </p>
-              <h3 className="mt-2 font-serif text-xl font-medium text-zinc-100">
-                Auditable Updates &amp; Public Corrections
-              </h3>
-              <p className="mt-3 text-xs leading-relaxed text-zinc-400">
-                Regulatory dossiers cite primary legislation and statutory notices directly. Report
-                corrections via{" "}
-                <a className="text-gold-light underline" href="mailto:advisory@monarchadvisors.com">
-                  advisory@monarchadvisors.com
-                </a>
-                .
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: Interactive FAQ Console */}
-      <section className="border-b border-border-subtle/70 bg-charcoal py-16 lg:py-20" id="faq">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              REFERENCE QUESTIONS
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="mt-8 flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-[#111114] p-6 md:flex-row md:items-center">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
-                TECHNICAL Q&amp;A CONSOLE
-              </p>
-              <h3 className="mt-1 font-serif text-xl font-medium text-zinc-100">
-                Query Resolution Matrix
-              </h3>
-              <p className="font-mono text-xs text-zinc-400">
-                {filteredFaqs.length} verified dossiers in active index
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
-                <input
-                  className="w-full rounded-lg border border-white/10 bg-[#09090B] py-2 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-gold focus:outline-none sm:w-52"
-                  onChange={(e) => setFaqQuery(e.target.value)}
-                  placeholder="Filter questions..."
-                  type="text"
-                  value={faqQuery}
-                />
-              </div>
-              <button
-                className="rounded-lg border border-gold/40 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-gold-light hover:bg-gold/10"
-                onClick={() => setOpenFaqs(authorityFaqs.map((_, i) => i))}
-                type="button"
-              >
-                EXPAND ALL
-              </button>
-              <button
-                className="rounded-lg border border-white/10 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-300 hover:border-white/25"
-                onClick={() => {
-                  setFaqQuery("");
-                  setOpenFaqs([0]);
-                }}
-                type="button"
-              >
-                RESET
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-6 space-y-3">
-            {filteredFaqs.map((item, idx) => {
-              const isOpen = openFaqs.includes(idx);
-              return (
-                <div
-                  className="overflow-hidden rounded-xl border border-white/10 bg-[#111114]"
-                  key={item.q}
-                >
-                  <button
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-white/[0.02]"
-                    onClick={() => toggleFaq(idx)}
-                    type="button"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="font-mono text-xs font-bold text-gold">0{idx + 1}</span>
-                      <h4 className="font-serif text-base font-medium text-zinc-100">{item.q}</h4>
-                    </div>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-gold transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-white/10 bg-[#0d0d11] px-6 py-4">
-                      <span className="inline-block rounded border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gold-light">
-                        VERIFIED RESOLUTION
-                      </span>
-                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">{item.a}</p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        </section>
+      </EditableSection>
 
       {/* SECTION 9: Bottom Executive Advisory CTA */}
-      <section className="bg-obsidian py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-8 rounded-xl border border-gold/30 bg-[#111114] p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
-                CONFIDENTIAL EXECUTIVE ADVISORY
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
-                Advisory Inquiries &amp; Technology Due Diligence
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Initiate a confidential boardroom briefing under bilateral NDA to audit PAM
-                royalties, optimize cashier authorization, or prepare for institutional exit.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3.5">
-              <Link
-                className="btn-gold-gradient inline-flex items-center gap-2 rounded-lg px-6 py-3 text-xs font-semibold uppercase tracking-wider text-obsidian"
-                to="/contact"
-              >
-                Request Consultation →
-              </Link>
-              <a
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-obsidian px-5 py-3 text-xs font-medium text-zinc-200 hover:border-gold/40 hover:text-gold-light"
-                href="mailto:advisory@monarchadvisors.com"
-              >
-                advisory@monarchadvisors.com
-              </a>
+      <EditableSection
+        defaultContent={{
+          eyebrow: bottomCtaCopy.eyebrow,
+          headline: bottomCtaCopy.headline,
+          description: bottomCtaCopy.description,
+          ctaLabel: bottomCtaCopy.ctaLabel,
+          email: bottomCtaCopy.email,
+        }}
+        isVisible={bottomCtaVisible}
+        route="/authority"
+        sectionKey="bottom_cta"
+        title="Executive Advisory CTA"
+      >
+        <section className="bg-obsidian py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-8 rounded-xl border border-gold/30 bg-[#111114] p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12">
+              <div className="max-w-2xl">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                  {bottomCtaCopy.eyebrow}
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-medium text-zinc-100">
+                  {bottomCtaCopy.headline}
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                  {bottomCtaCopy.description}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-3.5">
+                <Link
+                  className="btn-gold-gradient inline-flex items-center gap-2 rounded-lg px-6 py-3 text-xs font-semibold uppercase tracking-wider text-obsidian"
+                  to="/contact"
+                >
+                  {bottomCtaCopy.ctaLabel} →
+                </Link>
+                <a
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-obsidian px-5 py-3 text-xs font-medium text-zinc-200 hover:border-gold/40 hover:text-gold-light"
+                  href={`mailto:${bottomCtaCopy.email}`}
+                >
+                  {bottomCtaCopy.email}
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </EditableSection>
     </MonarchPageShell>
   );
 }
