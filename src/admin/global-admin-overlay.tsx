@@ -39,7 +39,7 @@ export function GlobalAdminOverlay({ children }: { children: ReactNode }) {
   }
 
   return (
-    <CmsEditProvider isEditMode={editMode}>
+    <CmsEditProvider enabled={editMode}>
       {children}
       <VisualEditorDrawer />
 

@@ -308,7 +308,7 @@ function AdminDashboardPage() {
   }
 
   return (
-    <CmsEditProvider isEditMode>
+    <CmsEditProvider enabled>
       {/* Slim Floating Visual CMS Top Bar */}
       <div className="sticky top-0 z-[90] border-b border-gold/30 bg-[#0d0d11]/95 px-4 py-2.5 text-zinc-100 shadow-lg backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
@@ -533,7 +533,7 @@ function AdminDashboardPage() {
                         <img
                           alt={m.label}
                           className="h-36 w-full object-cover"
-                          src={optimizeCloudinaryUrl(m.cloudinary_url, { width: 600 })}
+                          src={optimizeCloudinaryUrl(m.cloudinary_url)}
                         />
                         <div className="p-3">
                           <p className="truncate text-xs font-medium text-zinc-200">{m.label}</p>

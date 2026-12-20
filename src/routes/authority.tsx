@@ -1021,56 +1021,61 @@ function AuthorityPage() {
                       </radialGradient>
                     </defs>
                     <circle cx="320" cy="210" fill="url(#monarchCoreGlow)" r="150" />
-                    {[
-                      [120, 80],
-                      [520, 80],
-                      [80, 210],
-                      [560, 210],
-                      [120, 340],
-                      [520, 340],
-                    ].map(([x, y], i) => (
-                      <g key={i}>
-                        <line
-                          stroke="rgba(212,175,55,0.35)"
-                          strokeDasharray="4 4"
-                          strokeWidth="1.5"
-                          x1="320"
-                          x2={x}
-                          y1="210"
-                          y2={y}
-                        />
-                        <rect
-                          fill="#09090B"
-                          height="48"
-                          rx="8"
-                          stroke="rgba(212,175,55,0.45)"
-                          width="136"
-                          x={x - 68}
-                          y={y - 24}
-                        />
-                        <text
-                          fill="#E2C275"
-                          fontFamily="monospace"
-                          fontSize="10"
-                          fontWeight="bold"
-                          textAnchor="middle"
-                          x={x}
-                          y={y - 4}
-                        >
-                          NODE 0{i + 1}
-                        </text>
-                        <text
-                          fill="#F4F4F5"
-                          fontFamily="sans-serif"
-                          fontSize="11"
-                          textAnchor="middle"
-                          x={x}
-                          y={y + 13}
-                        >
-                          {architectureNodes[i].title}
-                        </text>
-                      </g>
-                    ))}
+                    {(
+                      [
+                        { x: 120, y: 80 },
+                        { x: 520, y: 80 },
+                        { x: 80, y: 210 },
+                        { x: 560, y: 210 },
+                        { x: 120, y: 340 },
+                        { x: 520, y: 340 },
+                      ] as const
+                    ).map(({ x, y }, i) => {
+                      const node = architectureNodes[i];
+                      return (
+                        <g key={i}>
+                          <line
+                            stroke="rgba(212,175,55,0.35)"
+                            strokeDasharray="4 4"
+                            strokeWidth="1.5"
+                            x1="320"
+                            x2={x}
+                            y1="210"
+                            y2={y}
+                          />
+                          <rect
+                            fill="#09090B"
+                            height="48"
+                            rx="8"
+                            stroke="rgba(212,175,55,0.45)"
+                            width="136"
+                            x={x - 68}
+                            y={y - 24}
+                          />
+                          <text
+                            fill="#E2C275"
+                            fontFamily="monospace"
+                            fontSize="10"
+                            fontWeight="bold"
+                            textAnchor="middle"
+                            x={x}
+                            y={y - 4}
+                          >
+                            NODE 0{i + 1}
+                          </text>
+                          <text
+                            fill="#F4F4F5"
+                            fontFamily="sans-serif"
+                            fontSize="11"
+                            textAnchor="middle"
+                            x={x}
+                            y={y + 13}
+                          >
+                            {node?.title ?? ""}
+                          </text>
+                        </g>
+                      );
+                    })}
                     <circle
                       cx="320"
                       cy="210"

@@ -47,7 +47,7 @@ export function EditableSection({
               route,
               sectionKey,
               title,
-              defaultContent,
+              ...(defaultContent !== undefined ? { defaultContent } : {}),
             })
           }
           title={`Edit ${title}`}
