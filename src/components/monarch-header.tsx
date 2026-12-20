@@ -194,9 +194,9 @@ export function MonarchHeader() {
         {/* Brand Logo */}
         <Link className="group flex min-w-0 items-center" onClick={closeAll} to="/">
           <img
-            alt={settings.brandName || "The Monarch Advisors"}
+            alt={settings?.brandName || "The Monarch Advisors"}
             className="h-7 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-9 lg:h-10"
-            src={settings.logoUrl || monarchLogo}
+            src={settings?.logoUrl || monarchLogo}
           />
         </Link>
 

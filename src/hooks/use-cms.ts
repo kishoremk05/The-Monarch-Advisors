@@ -60,6 +60,8 @@ export function useSiteSettings() {
     queryKey: ["cms", "site_settings"],
     enabled: isSupabaseConfigured,
     staleTime: 60_000,
+    initialData: defaultSiteSettings,
+    initialDataUpdatedAt: 0,
     queryFn: async () => {
       if (!supabase) return defaultSiteSettings;
       const { data, error } = await supabase
@@ -81,6 +83,8 @@ export function usePageSections(route: string) {
     queryKey: ["cms", "page_sections", route],
     enabled: isSupabaseConfigured,
     staleTime: 60_000,
+    initialData: [] as PageSectionRecord[],
+    initialDataUpdatedAt: 0,
     queryFn: async () => {
       if (!supabase) return [] as PageSectionRecord[];
       const { data, error } = await supabase
@@ -118,6 +122,8 @@ export function useResearchPosts() {
     queryKey: ["cms", "research_posts"],
     enabled: isSupabaseConfigured,
     staleTime: 60_000,
+    initialData: [] as ResearchPostRecord[],
+    initialDataUpdatedAt: 0,
     queryFn: async () => {
       if (!supabase) return [] as ResearchPostRecord[];
       const { data, error } = await supabase
