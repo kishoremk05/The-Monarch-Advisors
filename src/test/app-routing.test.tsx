@@ -29,6 +29,8 @@ describe("App routing", () => {
     "/services",
     "/work",
     "/contact",
+    "/admin",
+    "/admin/login",
   ])("matches a page for %s instead of falling back to not found", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

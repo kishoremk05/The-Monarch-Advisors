@@ -26,6 +26,8 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as StoFrameworkRouteImport } from './routes/sto-framework'
 import { Route as UnitEconomicsRouteImport } from './routes/unit-economics'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdvisoryPamDecouplingRouteImport } from './routes/advisory/pam-decoupling'
 import { Route as MarketsIndexRouteImport } from './routes/markets/index'
 import { Route as MarketsBrazilRouteImport } from './routes/markets/brazil'
@@ -116,6 +118,16 @@ const WorkRoute = WorkRouteImport.update({
   path: '/work',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdvisoryPamDecouplingRoute = AdvisoryPamDecouplingRouteImport.update({
   id: '/advisory/pam-decoupling',
   path: '/advisory/pam-decoupling',
@@ -155,9 +167,11 @@ export interface FileRoutesByFullPath {
   '/sto-framework': typeof StoFrameworkRoute
   '/unit-economics': typeof UnitEconomicsRoute
   '/work': typeof WorkRoute
+  '/admin/login': typeof AdminLoginRoute
   '/advisory/pam-decoupling': typeof AdvisoryPamDecouplingRoute
   '/markets/brazil': typeof MarketsBrazilRoute
   '/markets/ontario': typeof MarketsOntarioRoute
+  '/admin/': typeof AdminIndexRoute
   '/markets/': typeof MarketsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -178,9 +192,11 @@ export interface FileRoutesByTo {
   '/sto-framework': typeof StoFrameworkRoute
   '/unit-economics': typeof UnitEconomicsRoute
   '/work': typeof WorkRoute
+  '/admin/login': typeof AdminLoginRoute
   '/advisory/pam-decoupling': typeof AdvisoryPamDecouplingRoute
   '/markets/brazil': typeof MarketsBrazilRoute
   '/markets/ontario': typeof MarketsOntarioRoute
+  '/admin': typeof AdminIndexRoute
   '/markets': typeof MarketsIndexRoute
 }
 export interface FileRoutesById {
@@ -202,9 +218,11 @@ export interface FileRoutesById {
   '/sto-framework': typeof StoFrameworkRoute
   '/unit-economics': typeof UnitEconomicsRoute
   '/work': typeof WorkRoute
+  '/admin/login': typeof AdminLoginRoute
   '/advisory/pam-decoupling': typeof AdvisoryPamDecouplingRoute
   '/markets/brazil': typeof MarketsBrazilRoute
   '/markets/ontario': typeof MarketsOntarioRoute
+  '/admin/': typeof AdminIndexRoute
   '/markets/': typeof MarketsIndexRoute
 }
 export interface FileRouteTypes {
@@ -227,9 +245,11 @@ export interface FileRouteTypes {
     | '/sto-framework'
     | '/unit-economics'
     | '/work'
+    | '/admin/login'
     | '/advisory/pam-decoupling'
     | '/markets/brazil'
     | '/markets/ontario'
+    | '/admin/'
     | '/markets/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -250,9 +270,11 @@ export interface FileRouteTypes {
     | '/sto-framework'
     | '/unit-economics'
     | '/work'
+    | '/admin/login'
     | '/advisory/pam-decoupling'
     | '/markets/brazil'
     | '/markets/ontario'
+    | '/admin'
     | '/markets'
   id:
     | '__root__'
@@ -273,9 +295,11 @@ export interface FileRouteTypes {
     | '/sto-framework'
     | '/unit-economics'
     | '/work'
+    | '/admin/login'
     | '/advisory/pam-decoupling'
     | '/markets/brazil'
     | '/markets/ontario'
+    | '/admin/'
     | '/markets/'
   fileRoutesById: FileRoutesById
 }
@@ -297,9 +321,11 @@ export interface RootRouteChildren {
   StoFrameworkRoute: typeof StoFrameworkRoute
   UnitEconomicsRoute: typeof UnitEconomicsRoute
   WorkRoute: typeof WorkRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   AdvisoryPamDecouplingRoute: typeof AdvisoryPamDecouplingRoute
   MarketsBrazilRoute: typeof MarketsBrazilRoute
   MarketsOntarioRoute: typeof MarketsOntarioRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   MarketsIndexRoute: typeof MarketsIndexRoute
 }
 
@@ -424,6 +450,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/advisory/pam-decoupling': {
       id: '/advisory/pam-decoupling'
       path: '/advisory/pam-decoupling'
@@ -473,9 +513,11 @@ const rootRouteChildren: RootRouteChildren = {
   StoFrameworkRoute: StoFrameworkRoute,
   UnitEconomicsRoute: UnitEconomicsRoute,
   WorkRoute: WorkRoute,
+  AdminLoginRoute: AdminLoginRoute,
   AdvisoryPamDecouplingRoute: AdvisoryPamDecouplingRoute,
   MarketsBrazilRoute: MarketsBrazilRoute,
   MarketsOntarioRoute: MarketsOntarioRoute,
+  AdminIndexRoute: AdminIndexRoute,
   MarketsIndexRoute: MarketsIndexRoute,
 }
 export const routeTree = rootRouteImport

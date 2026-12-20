@@ -4,6 +4,7 @@ import { monarchOffices } from "@/components/monarch-data";
 import { MonarchFooter } from "@/components/monarch-footer";
 import { MonarchHeader } from "@/components/monarch-header";
 import { monarchBrand } from "@/components/monarch-igaming-data";
+import { submitInquiry, useSiteSettings } from "@/hooks/use-cms";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -29,10 +30,25 @@ function ContactPage() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const { data: settings } = useSiteSettings();
+  const displayEmail = settings?.email || monarchBrand.email;
+  const displayOffices = settings?.offices?.length ? settings.offices : monarchOffices;
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    try {
+      await submitInquiry({
+        inquiry_type: activeTab,
+        name: name.trim(),
+        email: email.trim(),
+        company: company.trim(),
+        phone: phone.trim(),
+        message: message.trim(),
+      });
+    } catch {
+      // Keep confirmation UX resilient
+    }
     setSubmitted(true);
   }
 
@@ -218,9 +234,9 @@ function ContactPage() {
                 </p>
                 <a
                   className="mt-3 block break-all text-sm font-medium text-zinc-200 underline-offset-4 hover:text-gold-light hover:underline"
-                  href={`mailto:${monarchBrand.email}`}
+                  href={`mailto:${displayEmail}`}
                 >
-                  {monarchBrand.email}
+                  {displayEmail}
                 </a>
                 <p className="mt-4 text-xs leading-relaxed text-zinc-400">
                   Mutual NDA &amp; Confidentiality: All consultations are protected under strict
@@ -233,7 +249,7 @@ function ContactPage() {
                   Offices
                 </p>
                 <ul className="mt-5 space-y-4 text-sm">
-                  {monarchOffices.map((office) => (
+                  {displayOffices.map((office) => (
                     <li key={office.city}>
                       <p className="font-medium text-zinc-200">{office.city}</p>
                       <p className="mt-0.5 text-xs text-zinc-400">{office.address}</p>

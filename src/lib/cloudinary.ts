@@ -1,0 +1,46 @@
+const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as string | undefined;
+const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET as string | undefined;
+
+export const isCloudinaryConfigured = Boolean(cloudName && uploadPreset);
+
+export type CloudinaryUploadResult = {
+  secure_url: string;
+  public_id: string;
+  original_filename?: string;
+};
+
+export async function uploadToCloudinary(file: File): Promise<CloudinaryUploadResult> {
+  if (!cloudName || !uploadPreset) {
+    throw new Error(
+      "Cloudinary is not configured. Set VITE_CLOUDINARY_CLOUD_NAME and VITE_CLOUDINARY_UPLOAD_PRESET.",
+    );
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", uploadPreset);
+
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Cloudinary upload failed: ${text}`);
+  }
+
+  const data = (await response.json()) as CloudinaryUploadResult;
+  return {
+    secure_url: data.secure_url,
+    public_id: data.public_id,
+    original_filename: data.original_filename,
+  };
+}
+
+export function optimizeCloudinaryUrl(url: string): string {
+  if (!url.includes("res.cloudinary.com") || url.includes("/f_auto,q_auto/")) {
+    return url;
+  }
+  return url.replace("/upload/", "/upload/f_auto,q_auto/");
+}

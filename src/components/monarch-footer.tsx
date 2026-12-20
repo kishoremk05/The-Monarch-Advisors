@@ -2,14 +2,27 @@ import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import monarchLogo from "@/assets/monarch-logo-horizontal.png";
 import { monarchBrand } from "@/components/monarch-igaming-data";
+import { submitNewsletterSubscriber, useSiteSettings } from "@/hooks/use-cms";
+import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
 
 export function MonarchFooter() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const { data: settings } = useSiteSettings();
 
-  function handleSubscribe(e: FormEvent<HTMLFormElement>) {
+  const brandName = settings?.brandName || monarchBrand.name;
+  const brandEmail = settings?.email || monarchBrand.email;
+  const brandTagline = settings?.tagline || monarchBrand.tagline;
+  const logoSrc = settings?.logoUrl ? optimizeCloudinaryUrl(settings.logoUrl) : monarchLogo;
+
+  async function handleSubscribe(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!email.trim()) return;
+    try {
+      await submitNewsletterSubscriber(email.trim());
+    } catch {
+      // Keep confirmation UX resilient if Supabase is unconfigured
+    }
     setSubscribed(true);
     setEmail("");
   }
@@ -21,20 +34,20 @@ export function MonarchFooter() {
           <div className="min-w-0 sm:col-span-2 lg:col-span-4">
             <Link className="group inline-flex items-center" to="/">
               <img
-                alt="The Monarch Advisors"
+                alt={brandName}
                 className="h-9 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-11"
-                src={monarchLogo}
+                src={logoSrc}
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A1A1AA] sm:mt-5">
-              {monarchBrand.tagline}
+              {brandTagline}
             </p>
             <div className="mt-5 sm:mt-6">
               <a
                 className="break-all text-sm font-medium text-zinc-200 underline-offset-4 transition-colors hover:text-[#D4AF37] hover:underline sm:break-normal"
-                href={`mailto:${monarchBrand.email}`}
+                href={`mailto:${brandEmail}`}
               >
-                {monarchBrand.email}
+                {brandEmail}
               </a>
             </div>
           </div>

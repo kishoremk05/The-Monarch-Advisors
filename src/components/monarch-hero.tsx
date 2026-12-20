@@ -1,8 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import { monarchImages } from "@/components/monarch-data";
 import { heroPillars, marginStages } from "@/components/monarch-igaming-data";
+import { usePageSectionContent } from "@/hooks/use-cms";
+import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
 
 export function MonarchHero() {
+  const { data: heroCms, isVisible } = usePageSectionContent("/", "hero", {
+    eyebrow: "iGaming · Regulation · Growth · AI · Systems",
+    headlinePrefix: "iGaming Consultancy for",
+    headlineAccent: "Operators, Investors & Growth Teams",
+    description:
+      "The Monarch Advisors is an independent iGaming advisory delivering strategy, operations, product, data, and regulatory intelligence—vendor-neutral counsel across UKGC, Ontario AGCO, and Brazil SPA/MF with 0% supplier kickbacks.",
+    primaryCtaLabel: "Book Strategy Call",
+    secondaryCtaLabel: "Explore Solutions",
+    heroImageUrl: "",
+  });
+
+  if (!isVisible) return null;
+
+  const bgSrc = heroCms.heroImageUrl
+    ? optimizeCloudinaryUrl(heroCms.heroImageUrl)
+    : monarchImages.heroArch;
+
   return (
     <section
       className="relative overflow-hidden border-b border-border-subtle/60 pt-8 pb-14 lg:pt-10 lg:pb-16"
@@ -16,7 +35,7 @@ export function MonarchHero() {
         <img
           alt="Modern dark architectural structure with warm gold lighting"
           className="h-full w-full object-cover object-center opacity-70"
-          src={monarchImages.heroArch}
+          src={bgSrc}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/95 via-[#09090B]/70 to-[#09090B]/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/55" />
@@ -27,16 +46,14 @@ export function MonarchHero() {
           {/* Left Column */}
           <div className="lg:col-span-6">
             <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-gold sm:text-[11px] sm:tracking-[0.25em]">
-              iGaming · Regulation · Growth · AI · Systems
+              {heroCms.eyebrow}
             </p>
             <h1 className="font-serif text-3xl font-medium leading-[1.1] tracking-tight text-zinc-100 sm:text-5xl lg:text-[3.1rem]">
-              iGaming Consultancy for{" "}
-              <span className="text-gold-gradient">Operators, Investors &amp; Growth Teams</span>
+              {heroCms.headlinePrefix}{" "}
+              <span className="text-gold-gradient">{heroCms.headlineAccent}</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-[15px]">
-              The Monarch Advisors is an independent iGaming advisory delivering strategy,
-              operations, product, data, and regulatory intelligence—vendor-neutral counsel across
-              UKGC, Ontario AGCO, and Brazil SPA/MF with 0% supplier kickbacks.
+              {heroCms.description}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-zinc-300 sm:gap-x-3 sm:text-xs">
               <span>Sovereign Architecture</span>
@@ -53,14 +70,14 @@ export function MonarchHero() {
                 className="btn-gold-gradient inline-flex w-full items-center justify-center gap-2.5 rounded px-6 py-3 text-sm font-medium text-obsidian shadow-lg shadow-gold/10 transition-transform hover:-translate-y-0.5 sm:w-auto"
                 to="/contact"
               >
-                <span>Book Strategy Call</span>
+                <span>{heroCms.primaryCtaLabel}</span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
                 className="inline-flex w-full items-center justify-center rounded border border-gold/30 bg-charcoal/80 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-gold/60 hover:text-gold-light sm:w-auto"
                 to="/services"
               >
-                Explore Solutions
+                {heroCms.secondaryCtaLabel}
               </Link>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { researchBriefings, researchCompact } from "@/components/monarch-igaming-data";
 import { MonarchPageHero, MonarchPageShell } from "@/components/monarch-page-shell";
+import { submitInquiry, useResearchPosts } from "@/hooks/use-cms";
 
 export const Route = createFileRoute("/research")({
   head: () => ({
@@ -39,8 +40,21 @@ function ResearchPage() {
   const [driftEmail, setDriftEmail] = useState("");
   const [driftNote, setDriftNote] = useState("");
   const [driftSent, setDriftSent] = useState(false);
+  const { data: cmsPosts } = useResearchPosts();
 
-  const filtered = allBriefs.filter((item) => {
+  const sourceBriefs =
+    cmsPosts && cmsPosts.length > 0
+      ? cmsPosts.map((p) => ({
+          category: p.category,
+          title: p.title,
+          summary: p.summary,
+          date: p.published_at,
+          readTime: p.read_time,
+          region: p.region,
+        }))
+      : allBriefs;
+
+  const filtered = sourceBriefs.filter((item) => {
     const matchesRegion = regionFilter === "ALL" || item.region === regionFilter;
     const matchesQuery =
       !query.trim() ||
@@ -49,9 +63,19 @@ function ResearchPage() {
     return matchesRegion && matchesQuery;
   });
 
-  function handleDriftSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleDriftSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!driftEmail.trim() || !driftNote.trim()) return;
+    try {
+      await submitInquiry({
+        inquiry_type: "REGULATORY_DRIFT",
+        name: "Regulatory Drift Reporter",
+        email: driftEmail.trim(),
+        message: driftNote.trim(),
+      });
+    } catch {
+      // Keep UI resilient
+    }
     setDriftSent(true);
     setDriftEmail("");
     setDriftNote("");
