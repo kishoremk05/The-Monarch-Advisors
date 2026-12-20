@@ -11,10 +11,25 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthorityRouteImport } from './routes/authority'
+import { Route as BrandRouteImport } from './routes/brand'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as MarketsRouteImport } from './routes/markets'
+import { Route as CrmLifecycleRouteImport } from './routes/crm-lifecycle'
+import { Route as DecisionAiRouteImport } from './routes/decision-ai'
+import { Route as FractionalCmoCooRouteImport } from './routes/fractional-cmo-coo'
+import { Route as IgamingConsultantRouteImport } from './routes/igaming-consultant'
+import { Route as IgamingPlatformRouteImport } from './routes/igaming-platform'
+import { Route as IntelligenceMapRouteImport } from './routes/intelligence-map'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as StoFrameworkRouteImport } from './routes/sto-framework'
+import { Route as UnitEconomicsRouteImport } from './routes/unit-economics'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as AdvisoryPamDecouplingRouteImport } from './routes/advisory/pam-decoupling'
+import { Route as MarketsIndexRouteImport } from './routes/markets/index'
+import { Route as MarketsBrazilRouteImport } from './routes/markets/brazil'
+import { Route as MarketsOntarioRouteImport } from './routes/markets/ontario'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,14 +41,59 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthorityRoute = AuthorityRouteImport.update({
+  id: '/authority',
+  path: '/authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandRoute = BrandRouteImport.update({
+  id: '/brand',
+  path: '/brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MarketsRoute = MarketsRouteImport.update({
-  id: '/markets',
-  path: '/markets',
+const CrmLifecycleRoute = CrmLifecycleRouteImport.update({
+  id: '/crm-lifecycle',
+  path: '/crm-lifecycle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionAiRoute = DecisionAiRouteImport.update({
+  id: '/decision-ai',
+  path: '/decision-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FractionalCmoCooRoute = FractionalCmoCooRouteImport.update({
+  id: '/fractional-cmo-coo',
+  path: '/fractional-cmo-coo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IgamingConsultantRoute = IgamingConsultantRouteImport.update({
+  id: '/igaming-consultant',
+  path: '/igaming-consultant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IgamingPlatformRoute = IgamingPlatformRouteImport.update({
+  id: '/igaming-platform',
+  path: '/igaming-platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntelligenceMapRoute = IntelligenceMapRouteImport.update({
+  id: '/intelligence-map',
+  path: '/intelligence-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -41,59 +101,206 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoFrameworkRoute = StoFrameworkRouteImport.update({
+  id: '/sto-framework',
+  path: '/sto-framework',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnitEconomicsRoute = UnitEconomicsRouteImport.update({
+  id: '/unit-economics',
+  path: '/unit-economics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
   path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvisoryPamDecouplingRoute = AdvisoryPamDecouplingRouteImport.update({
+  id: '/advisory/pam-decoupling',
+  path: '/advisory/pam-decoupling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketsIndexRoute = MarketsIndexRouteImport.update({
+  id: '/markets/',
+  path: '/markets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketsBrazilRoute = MarketsBrazilRouteImport.update({
+  id: '/markets/brazil',
+  path: '/markets/brazil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketsOntarioRoute = MarketsOntarioRouteImport.update({
+  id: '/markets/ontario',
+  path: '/markets/ontario',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/authority': typeof AuthorityRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
-  '/markets': typeof MarketsRoute
+  '/crm-lifecycle': typeof CrmLifecycleRoute
+  '/decision-ai': typeof DecisionAiRoute
+  '/fractional-cmo-coo': typeof FractionalCmoCooRoute
+  '/igaming-consultant': typeof IgamingConsultantRoute
+  '/igaming-platform': typeof IgamingPlatformRoute
+  '/intelligence-map': typeof IntelligenceMapRoute
+  '/methodology': typeof MethodologyRoute
+  '/research': typeof ResearchRoute
   '/services': typeof ServicesRoute
+  '/sto-framework': typeof StoFrameworkRoute
+  '/unit-economics': typeof UnitEconomicsRoute
   '/work': typeof WorkRoute
+  '/advisory/pam-decoupling': typeof AdvisoryPamDecouplingRoute
+  '/markets/brazil': typeof MarketsBrazilRoute
+  '/markets/ontario': typeof MarketsOntarioRoute
+  '/markets/': typeof MarketsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/authority': typeof AuthorityRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
-  '/markets': typeof MarketsRoute
+  '/crm-lifecycle': typeof CrmLifecycleRoute
+  '/decision-ai': typeof DecisionAiRoute
+  '/fractional-cmo-coo': typeof FractionalCmoCooRoute
+  '/igaming-consultant': typeof IgamingConsultantRoute
+  '/igaming-platform': typeof IgamingPlatformRoute
+  '/intelligence-map': typeof IntelligenceMapRoute
+  '/methodology': typeof MethodologyRoute
+  '/research': typeof ResearchRoute
   '/services': typeof ServicesRoute
+  '/sto-framework': typeof StoFrameworkRoute
+  '/unit-economics': typeof UnitEconomicsRoute
   '/work': typeof WorkRoute
+  '/advisory/pam-decoupling': typeof AdvisoryPamDecouplingRoute
+  '/markets/brazil': typeof MarketsBrazilRoute
+  '/markets/ontario': typeof MarketsOntarioRoute
+  '/markets': typeof MarketsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/authority': typeof AuthorityRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
-  '/markets': typeof MarketsRoute
+  '/crm-lifecycle': typeof CrmLifecycleRoute
+  '/decision-ai': typeof DecisionAiRoute
+  '/fractional-cmo-coo': typeof FractionalCmoCooRoute
+  '/igaming-consultant': typeof IgamingConsultantRoute
+  '/igaming-platform': typeof IgamingPlatformRoute
+  '/intelligence-map': typeof IntelligenceMapRoute
+  '/methodology': typeof MethodologyRoute
+  '/research': typeof ResearchRoute
   '/services': typeof ServicesRoute
+  '/sto-framework': typeof StoFrameworkRoute
+  '/unit-economics': typeof UnitEconomicsRoute
   '/work': typeof WorkRoute
+  '/advisory/pam-decoupling': typeof AdvisoryPamDecouplingRoute
+  '/markets/brazil': typeof MarketsBrazilRoute
+  '/markets/ontario': typeof MarketsOntarioRoute
+  '/markets/': typeof MarketsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/markets' | '/services' | '/work'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/authority'
+    | '/brand'
+    | '/contact'
+    | '/crm-lifecycle'
+    | '/decision-ai'
+    | '/fractional-cmo-coo'
+    | '/igaming-consultant'
+    | '/igaming-platform'
+    | '/intelligence-map'
+    | '/methodology'
+    | '/research'
+    | '/services'
+    | '/sto-framework'
+    | '/unit-economics'
+    | '/work'
+    | '/advisory/pam-decoupling'
+    | '/markets/brazil'
+    | '/markets/ontario'
+    | '/markets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/markets' | '/services' | '/work'
+  to:
+    | '/'
+    | '/about'
+    | '/authority'
+    | '/brand'
+    | '/contact'
+    | '/crm-lifecycle'
+    | '/decision-ai'
+    | '/fractional-cmo-coo'
+    | '/igaming-consultant'
+    | '/igaming-platform'
+    | '/intelligence-map'
+    | '/methodology'
+    | '/research'
+    | '/services'
+    | '/sto-framework'
+    | '/unit-economics'
+    | '/work'
+    | '/advisory/pam-decoupling'
+    | '/markets/brazil'
+    | '/markets/ontario'
+    | '/markets'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/authority'
+    | '/brand'
     | '/contact'
-    | '/markets'
+    | '/crm-lifecycle'
+    | '/decision-ai'
+    | '/fractional-cmo-coo'
+    | '/igaming-consultant'
+    | '/igaming-platform'
+    | '/intelligence-map'
+    | '/methodology'
+    | '/research'
     | '/services'
+    | '/sto-framework'
+    | '/unit-economics'
     | '/work'
+    | '/advisory/pam-decoupling'
+    | '/markets/brazil'
+    | '/markets/ontario'
+    | '/markets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AuthorityRoute: typeof AuthorityRoute
+  BrandRoute: typeof BrandRoute
   ContactRoute: typeof ContactRoute
-  MarketsRoute: typeof MarketsRoute
+  CrmLifecycleRoute: typeof CrmLifecycleRoute
+  DecisionAiRoute: typeof DecisionAiRoute
+  FractionalCmoCooRoute: typeof FractionalCmoCooRoute
+  IgamingConsultantRoute: typeof IgamingConsultantRoute
+  IgamingPlatformRoute: typeof IgamingPlatformRoute
+  IntelligenceMapRoute: typeof IntelligenceMapRoute
+  MethodologyRoute: typeof MethodologyRoute
+  ResearchRoute: typeof ResearchRoute
   ServicesRoute: typeof ServicesRoute
+  StoFrameworkRoute: typeof StoFrameworkRoute
+  UnitEconomicsRoute: typeof UnitEconomicsRoute
   WorkRoute: typeof WorkRoute
+  AdvisoryPamDecouplingRoute: typeof AdvisoryPamDecouplingRoute
+  MarketsBrazilRoute: typeof MarketsBrazilRoute
+  MarketsOntarioRoute: typeof MarketsOntarioRoute
+  MarketsIndexRoute: typeof MarketsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -112,6 +319,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/authority': {
+      id: '/authority'
+      path: '/authority'
+      fullPath: '/authority'
+      preLoaderRoute: typeof AuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand': {
+      id: '/brand'
+      path: '/brand'
+      fullPath: '/brand'
+      preLoaderRoute: typeof BrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -119,11 +340,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/markets': {
-      id: '/markets'
-      path: '/markets'
-      fullPath: '/markets'
-      preLoaderRoute: typeof MarketsRouteImport
+    '/crm-lifecycle': {
+      id: '/crm-lifecycle'
+      path: '/crm-lifecycle'
+      fullPath: '/crm-lifecycle'
+      preLoaderRoute: typeof CrmLifecycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-ai': {
+      id: '/decision-ai'
+      path: '/decision-ai'
+      fullPath: '/decision-ai'
+      preLoaderRoute: typeof DecisionAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fractional-cmo-coo': {
+      id: '/fractional-cmo-coo'
+      path: '/fractional-cmo-coo'
+      fullPath: '/fractional-cmo-coo'
+      preLoaderRoute: typeof FractionalCmoCooRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/igaming-consultant': {
+      id: '/igaming-consultant'
+      path: '/igaming-consultant'
+      fullPath: '/igaming-consultant'
+      preLoaderRoute: typeof IgamingConsultantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/igaming-platform': {
+      id: '/igaming-platform'
+      path: '/igaming-platform'
+      fullPath: '/igaming-platform'
+      preLoaderRoute: typeof IgamingPlatformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intelligence-map': {
+      id: '/intelligence-map'
+      path: '/intelligence-map'
+      fullPath: '/intelligence-map'
+      preLoaderRoute: typeof IntelligenceMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -133,11 +403,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sto-framework': {
+      id: '/sto-framework'
+      path: '/sto-framework'
+      fullPath: '/sto-framework'
+      preLoaderRoute: typeof StoFrameworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unit-economics': {
+      id: '/unit-economics'
+      path: '/unit-economics'
+      fullPath: '/unit-economics'
+      preLoaderRoute: typeof UnitEconomicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work': {
       id: '/work'
       path: '/work'
       fullPath: '/work'
       preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advisory/pam-decoupling': {
+      id: '/advisory/pam-decoupling'
+      path: '/advisory/pam-decoupling'
+      fullPath: '/advisory/pam-decoupling'
+      preLoaderRoute: typeof AdvisoryPamDecouplingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markets/': {
+      id: '/markets/'
+      path: '/markets'
+      fullPath: '/markets/'
+      preLoaderRoute: typeof MarketsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markets/brazil': {
+      id: '/markets/brazil'
+      path: '/markets/brazil'
+      fullPath: '/markets/brazil'
+      preLoaderRoute: typeof MarketsBrazilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markets/ontario': {
+      id: '/markets/ontario'
+      path: '/markets/ontario'
+      fullPath: '/markets/ontario'
+      preLoaderRoute: typeof MarketsOntarioRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -146,10 +458,25 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AuthorityRoute: AuthorityRoute,
+  BrandRoute: BrandRoute,
   ContactRoute: ContactRoute,
-  MarketsRoute: MarketsRoute,
+  CrmLifecycleRoute: CrmLifecycleRoute,
+  DecisionAiRoute: DecisionAiRoute,
+  FractionalCmoCooRoute: FractionalCmoCooRoute,
+  IgamingConsultantRoute: IgamingConsultantRoute,
+  IgamingPlatformRoute: IgamingPlatformRoute,
+  IntelligenceMapRoute: IntelligenceMapRoute,
+  MethodologyRoute: MethodologyRoute,
+  ResearchRoute: ResearchRoute,
   ServicesRoute: ServicesRoute,
+  StoFrameworkRoute: StoFrameworkRoute,
+  UnitEconomicsRoute: UnitEconomicsRoute,
   WorkRoute: WorkRoute,
+  AdvisoryPamDecouplingRoute: AdvisoryPamDecouplingRoute,
+  MarketsBrazilRoute: MarketsBrazilRoute,
+  MarketsOntarioRoute: MarketsOntarioRoute,
+  MarketsIndexRoute: MarketsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

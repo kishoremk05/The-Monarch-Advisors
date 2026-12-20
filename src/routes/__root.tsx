@@ -143,9 +143,14 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html className="dark scroll-smooth" lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("monarch-theme");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`,
+          }}
+        />
         <HeadContent />
       </head>
-      <body className="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold/30 selection:text-gold-light">
+      <body className="bg-background text-foreground font-sans antialiased selection:bg-gold/30 selection:text-gold-light">
         {children}
         <Scripts />
       </body>

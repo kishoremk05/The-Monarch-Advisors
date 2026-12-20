@@ -45,7 +45,29 @@
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
-:root,
+:root {
+  --radius: 0.5rem;
+  --background: #f7f6f2;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #9a7b2c;
+  --primary-foreground: #ffffff;
+  --secondary: #eae6dc;
+  --secondary-foreground: #18181b;
+  --muted: #efede7;
+  --muted-foreground: #52525b;
+  --accent: #eae6dc;
+  --accent-foreground: #9a7b2c;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #9a7b2c;
+}
+
 .dark {
   --radius: 0.5rem;
   --background: #09090b;
@@ -80,8 +102,8 @@
   }
 
   body {
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
