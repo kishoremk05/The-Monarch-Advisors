@@ -37,6 +37,7 @@ import {
 } from "@/lib/cloudinary";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { Route as AboutRoute } from "@/routes/about";
+import { Route as AuthorityRoute } from "@/routes/authority";
 import { Route as ContactRoute } from "@/routes/contact";
 import { Route as ConsultingRoute } from "@/routes/igaming-consultant";
 import { Route as MarketsRoute } from "@/routes/markets/index";
@@ -53,12 +54,20 @@ export const Route = createFileRoute("/admin/")({
 type AdminModal = "research" | "media" | "leads" | null;
 
 type PreviewRouteKey =
-  "/" | "/markets" | "/igaming-consultant" | "/sto-framework" | "/about" | "/research" | "/contact";
+  | "/"
+  | "/markets"
+  | "/igaming-consultant"
+  | "/authority"
+  | "/sto-framework"
+  | "/about"
+  | "/research"
+  | "/contact";
 
 const previewRoutes: Array<{ key: PreviewRouteKey; label: string }> = [
   { key: "/", label: "Homepage (/)" },
   { key: "/markets", label: "Markets (/markets)" },
   { key: "/igaming-consultant", label: "Consulting (/igaming-consultant)" },
+  { key: "/authority", label: "Authority (/authority)" },
   { key: "/sto-framework", label: "STO Framework (/sto-framework)" },
   { key: "/about", label: "About (/about)" },
   { key: "/research", label: "Research (/research)" },
@@ -288,6 +297,7 @@ function AdminDashboardPage() {
     const map: Record<Exclude<PreviewRouteKey, "/">, ComponentType | undefined> = {
       "/markets": MarketsRoute.options.component,
       "/igaming-consultant": ConsultingRoute.options.component,
+      "/authority": AuthorityRoute.options.component,
       "/sto-framework": StoRoute.options.component,
       "/about": AboutRoute.options.component,
       "/research": ResearchRoute.options.component,
