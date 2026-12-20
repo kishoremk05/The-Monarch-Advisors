@@ -1,7 +1,9 @@
+import { getCloudinarySignature } from "@/lib/cloudinary-sign";
+
 const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as string | undefined;
 const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET as string | undefined;
 
-export const isCloudinaryConfigured = Boolean(cloudName && uploadPreset);
+export const isCloudinaryConfigured = Boolean(cloudName);
 
 export type CloudinaryUploadResult = {
   secure_url: string;
@@ -10,17 +12,26 @@ export type CloudinaryUploadResult = {
 };
 
 export async function uploadToCloudinary(file: File): Promise<CloudinaryUploadResult> {
-  if (!cloudName || !uploadPreset) {
-    throw new Error(
-      "Cloudinary is not configured. Set VITE_CLOUDINARY_CLOUD_NAME and VITE_CLOUDINARY_UPLOAD_PRESET.",
-    );
+  if (!cloudName) {
+    throw new Error("Cloudinary is not configured. Set VITE_CLOUDINARY_CLOUD_NAME.");
   }
 
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("upload_preset", uploadPreset);
 
-  const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+  let targetCloud = cloudName;
+  if (uploadPreset) {
+    formData.append("upload_preset", uploadPreset);
+  } else {
+    const signed = await getCloudinarySignature();
+    targetCloud = signed.cloudName;
+    formData.append("api_key", signed.apiKey);
+    formData.append("timestamp", String(signed.timestamp));
+    formData.append("folder", signed.folder);
+    formData.append("signature", signed.signature);
+  }
+
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${targetCloud}/image/upload`, {
     method: "POST",
     body: formData,
   });
