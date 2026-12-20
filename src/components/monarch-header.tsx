@@ -27,6 +27,7 @@ import { useEffect, useRef, useState } from "react";
 import monarchLogo from "@/assets/monarch-logo-horizontal.png";
 import { monarchBrand } from "@/components/monarch-igaming-data";
 import { useTheme } from "@/components/theme-provider";
+import { useSiteSettings } from "@/hooks/use-cms";
 
 const coreMandates = [
   {
@@ -156,6 +157,7 @@ export function MonarchHeader() {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const { theme, toggleTheme } = useTheme();
+  const { data: settings } = useSiteSettings();
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -192,9 +194,9 @@ export function MonarchHeader() {
         {/* Brand Logo */}
         <Link className="group flex min-w-0 items-center" onClick={closeAll} to="/">
           <img
-            alt="The Monarch Advisors"
+            alt={settings.brandName || "The Monarch Advisors"}
             className="h-7 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-9 lg:h-10"
-            src={monarchLogo}
+            src={settings.logoUrl || monarchLogo}
           />
         </Link>
 

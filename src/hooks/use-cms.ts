@@ -87,7 +87,6 @@ export function usePageSections(route: string) {
         .from("page_sections")
         .select("*")
         .eq("route", route)
-        .eq("is_visible", true)
         .order("sort_order", { ascending: true });
       if (error || !data) return [] as PageSectionRecord[];
       return data as PageSectionRecord[];

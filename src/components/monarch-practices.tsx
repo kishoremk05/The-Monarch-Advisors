@@ -1,13 +1,34 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { EditableSection } from "@/admin/editable-section";
 import { practiceAreas, roleScopes } from "@/components/monarch-igaming-data";
+import { usePageSectionContent } from "@/hooks/use-cms";
+
+const practicesDefaults = {
+  eyebrow: "03 · Advisory Overview",
+  headline: "iGaming Consulting Across",
+  headlineHighlight: "Six Core Practice Areas",
+  description:
+    "Rather than separating board strategy from underlying software decisions, our practice evaluates commercial economics, regulatory exposure, and technical dependencies together.",
+  roleEyebrow: "Role-Calibrated Scoping",
+  roleHeadline: "Tailored Advisory Priorities by Leadership Role",
+  roleDescription:
+    "Select your mandate to inspect concrete deliverables, audit scope, and benchmark targets for founders, investors, C-suite executives, and engineering leaders.",
+};
 
 export function MonarchPractices() {
+  const { data: copy, isVisible } = usePageSectionContent("/", "practices", practicesDefaults);
   const [activeRole, setActiveRole] = useState<string>(roleScopes[0].id);
   const currentScope = roleScopes.find((r) => r.id === activeRole) ?? roleScopes[0];
 
   return (
-    <>
+    <EditableSection
+      defaultContent={practicesDefaults}
+      isVisible={isVisible}
+      route="/"
+      sectionKey="practices"
+      title="Six Core Practice Areas & Role Scoping"
+    >
       {/* 03 · Advisory Overview */}
       <section
         className="border-b border-border-subtle/60 bg-obsidian py-20 lg:py-24"
@@ -16,16 +37,13 @@ export function MonarchPractices() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-gold">
-              03 · Advisory Overview
+              {copy.eyebrow}
             </p>
             <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-zinc-100 sm:text-4xl">
-              iGaming Consulting Across{" "}
-              <span className="text-gold-gradient">Six Core Practice Areas</span>
+              {copy.headline} <span className="text-gold-gradient">{copy.headlineHighlight}</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Rather than separating board strategy from underlying software decisions, our practice
-              evaluates commercial economics, regulatory exposure, and technical dependencies
-              together.
+              {copy.description}
             </p>
           </div>
 
@@ -138,6 +156,6 @@ export function MonarchPractices() {
           </div>
         </div>
       </section>
-    </>
+    </EditableSection>
   );
 }
